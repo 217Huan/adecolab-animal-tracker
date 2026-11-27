@@ -9,6 +9,19 @@
     account:['个人账号','Your account'],email:['邮箱','Email'],password:['密码（至少 8 位）','Password (at least 8 characters)'],login:['登录','Sign in'],signup:['注册','Create account'],logout:['退出登录','Sign out'],forgot:['忘记密码','Reset password'],updatePassword:['设置新密码','Set new password'],accountHelp:['注册后请查收确认邮件。登录后每个账号单独保存收藏；访客收藏不会自动并入账号。','After signing up, check your confirmation email. Each account has its own favorites; guest favorites are kept separate.'],notConfigured:['账号服务尚未启用。你仍可使用访客收藏和收藏练习。','Accounts are not enabled yet. Guest favorites and favorites practice are available.'],connecting:['正在连接账号服务…','Connecting to account service…'],authUnavailable:['账号服务连接失败。请检查网络后重试。','Could not connect to accounts. Check your connection and retry.'],authError:['操作未完成。请检查邮箱、密码、邮件确认状态和网络后重试。','Could not complete the request. Check your email, password, email confirmation and connection, then retry.'],confirmEmail:['注册请求已提交，请查收确认邮件后登录。','Sign-up request submitted. Check your email to confirm your account, then sign in.'],resetSent:['若该邮箱已注册，你将收到重置密码邮件。','If an account exists for that email, you will receive a password reset message.'],passwordUpdated:['密码已更新。','Password updated.'],working:['正在处理…','Working…'],recovery:['请在密码框中输入新密码，再点击「设置新密码」。','Enter a new password below, then select Set new password.']
   };
   pairs.teMode=['动词て形练习','Verb te-form'];
+  pairs.listenWrite=['听音写日语','Listen & write Japanese'];
+  pairs.listenMeaning=['听音选英文释义','Listen & choose English'];
+  pairs.listenWritePrompt=['听发音，写出日语词汇','Listen and write the Japanese word'];
+  pairs.listenMeaningPrompt=['听发音，选择英文意思','Listen and choose the English meaning'];
+  pairs.listenReplayHint=['每轮随机出题 · 可重复播放，答题后显示词汇','Shuffled each round · Replay as needed; the word appears after you answer'];
+  pairs.wordReplay=['♫ 播放日语发音','♫ Play Japanese pronunciation'];
+  pairs.autoSpeak=['换卡自动发音','Auto-play on card change'];
+  pairs.speechNote=['使用设备的日语合成语音，声线随设备而异。','Uses your device’s Japanese synthesized voice; voices vary by device.'];
+  pairs.speechUnsupported=['此浏览器不支持朗读，请使用支持语音播放的浏览器。','Speech is unavailable in this browser. Try a browser with speech support.'];
+  pairs.speechLoading=['正在载入日语语音…','Loading Japanese voice…'];
+  pairs.speechMissing=['未找到日语语音。请在设备语音设置中安装日语语音，刷新后重试。','No Japanese voice found. Install a Japanese voice in your device’s speech settings, then reload.'];
+  pairs.speechError=['发音未能播放，请点击播放按钮重试，并检查设备音量和日语语音设置。','Could not play pronunciation. Select Play to retry and check your volume and Japanese voice settings.'];
+  pairs.speechPlaying=['正在播放日语…','Playing Japanese…'];
   pairs.verbTypeMode=['动词分类选择题','Verb type quiz'];
   pairs.tePrompt=['写出这个动词的て形','Write the te-form of this verb'];
   pairs.typePrompt=['选择动词类别','Choose the verb type'];

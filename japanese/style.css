@@ -5,6 +5,17 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 * { box-sizing: border-box; }
+.word-audio { margin:0 0 18px; }
+.word-audio-controls { display:flex;align-items:center;gap:12px;flex-wrap:wrap; }
+.word-speed { display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted); }
+.word-speed select { width:auto;min-width:80px; }
+.speech-note { margin:8px 0 0;font-size:.75rem; }
+#speech-status:empty { display:none; }
+.meaning-choices { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0; }
+.meaning-choices button { min-width:0;min-height:68px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:1rem; }
+.meaning-choices button.choice-correct { border-color:#2c9675;background:var(--accent-soft);opacity:1; }
+.meaning-choices button.choice-wrong { border-color:#d57a32;opacity:1; }
+@media(max-width:480px) { .meaning-choices { grid-template-columns:minmax(0,1fr); } .word-audio-controls { gap:10px; } }
 .workspace.listening-view > :not(#listening-panel) { display:none!important; }
 .workspace.grammar-view > :not(#grammar-panel) { display:none!important; }
 .grammar-panel { min-width:0; }

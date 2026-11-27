@@ -17,6 +17,24 @@
   let client=null,availability='notConfigured',accountMessage='',authBusy=false,recovery=false,authUserId=null,authGeneration=0;
   let cardAnimations=[],outgoingCard=null,gesture=null,suppressClick=false;
   const folderButtons=[],customGroups=[];
+  let speechState='';
+  const audioMode=()=>['listenWrite','listenMeaning'].includes(activeMode);
+  const selectedAudioMode=()=>['listenWrite','listenMeaning'].includes($('mode').value);
+  let autoSpeak=true;try{autoSpeak=storage.getItem('adecolab.autoSpeak')!=='false';}catch{}
+  $('auto-speak').checked=autoSpeak;
+  const wordSpeaker=new JapaneseSpeech.WordSpeaker(globalThis.speechSynthesis,globalThis.SpeechSynthesisUtterance,state=>{speechState=state;paintWordAudio();});
+  function paintWordAudio(){
+    $('word-audio').hidden=!session||session.done||!['cards','listenWrite','listenMeaning'].includes(activeMode);
+    $('auto-speak-wrap').hidden=activeMode!=='cards';
+    $('speech-status').textContent=speechState?t(speechState):'';
+  }
+  function stopWordAudio(){wordSpeaker.stop();speechState='';paintWordAudio();}
+  function speakCurrent(){if(!session||session.done)return;$('listening-audio').pause();wordSpeaker.speak(session.current.kana,Number($('word-speed').value));}
+  $('word-replay').addEventListener('click',speakCurrent);
+  $('word-speed').addEventListener('change',stopWordAudio);
+  $('auto-speak').addEventListener('change',()=>{autoSpeak=$('auto-speak').checked;try{storage.setItem('adecolab.autoSpeak',String(autoSpeak));}catch{}if(!autoSpeak)stopWordAudio();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWordAudio();});
+  globalThis.addEventListener('pagehide',stopWordAudio);
   let listeningActive=false;
   const listeningClips=[
   {
@@ -58,7 +76,7 @@
     const clip=listeningClips[Number(value)];$('listening-name').textContent=clip[lang];$('listening-transcript').replaceChildren();const translations=clip.translation[lang].split('\n');clip.ja.split('\n').forEach((line,index)=>{const pair=document.createElement('div');pair.className='listening-line';const japanese=document.createElement('p');japanese.className='listening-japanese';japanese.lang='ja';japanese.textContent=line;const translation=document.createElement('p');translation.className='muted listening-translation';translation.lang=lang==='zh'?'zh-CN':'en';translation.textContent=translations[index]||'';pair.append(japanese,translation);$('listening-transcript').append(pair);});$('listening-source').href='https://www.irodori.jpf.go.jp/starter/audio/lesson'+clip.lesson+'.html';$('listening-script-source').href='https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L'+clip.lesson+'.pdf';
   }
   function loadListening(){const clip=listeningClips[Number($('listening-clip').value)||0];$('listening-audio').pause();$('listening-audio').src='https://www.irodori.jpf.go.jp/assets/data/starter/audio/'+clip.lesson+'/'+encodeURIComponent(clip.file);$('listening-audio').playbackRate=Number($('listening-speed').value);$('listening-error').hidden=true;paintListening();}
-  function showListening(show){if(show)showGrammar(false);listeningActive=show;$('listening-panel').hidden=!show;document.querySelector('.workspace').classList.toggle('listening-view',show);$('listening-tab').setAttribute('aria-pressed',String(show));if(!show)$('listening-audio').pause();paintFolders();}
+  function showListening(show){if(show){stopWordAudio();showGrammar(false);}listeningActive=show;$('listening-panel').hidden=!show;document.querySelector('.workspace').classList.toggle('listening-view',show);$('listening-tab').setAttribute('aria-pressed',String(show));if(!show)$('listening-audio').pause();paintFolders();}
   $('listening-tab').addEventListener('click',()=>showListening(true));
   $('listening-clip').addEventListener('change',loadListening);
   $('listening-speed').addEventListener('change',()=>{$('listening-audio').playbackRate=Number($('listening-speed').value);});
@@ -82,7 +100,7 @@
       const translation=document.createElement('p');translation.className='muted';translation.textContent=topic.translation[lang];details.append(form,explanation,example,translation);$('grammar-topics').append(details);
     });grammarRenderedLesson=grammarLesson;
   }
-  function showGrammar(show){if(show){showListening(false);paintGrammar();}grammarActive=show;$('grammar-panel').hidden=!show;document.querySelector('.workspace').classList.toggle('grammar-view',show);$('grammar-tab').setAttribute('aria-pressed',String(show));paintFolders();}
+  function showGrammar(show){if(show){stopWordAudio();showListening(false);paintGrammar();}grammarActive=show;$('grammar-panel').hidden=!show;document.querySelector('.workspace').classList.toggle('grammar-view',show);$('grammar-tab').setAttribute('aria-pressed',String(show));paintFolders();}
   $('grammar-tab').addEventListener('click',()=>showGrammar(true));
   const verbMode=()=>['te','verbType'].includes($('mode').value);
   const selected=()=>($('use-groups').checked?JapaneseCore.combineGroups(words,customGroups):selectWords(words,lesson,verbMode()?'verb':$('pos').value,verbMode()?'all':$('subtype').value)).filter(w=>(!verbMode()||JapaneseCore.matchesVerbPractice(w,$('mode').value))&&(!$('only-favorites').checked||favorites.ids.has(w.id)));
@@ -99,9 +117,11 @@
     if(session&&!session.done)favoriteButton($('favorite-word'),session.current);
   }
   function resetSelection(){
+    stopWordAudio();
     clearCardMotion();
     session=null;feedbackKey='';$('exercise').hidden=true;$('complete').hidden=true;
     $('direction-wrap').hidden=$('mode').value!=='cards';
+    $('order').closest('label').hidden=selectedAudioMode();
     for(const id of ['pos','subtype'])$(id).closest('label').hidden=verbMode();
     paintGroups();paintList();paintStudy();
   }
@@ -122,6 +142,7 @@
   });
   function paintFolders(){for(const {value,button,title,sub} of folderButtons){title.textContent=value==='all'?t('allLessons'):t('lesson',{n:value});sub.textContent=value==='all'?t('total',{n:words.length}):lessons[value-1];button.classList.toggle('active',!listeningActive&&!grammarActive&&lesson===value);button.setAttribute('aria-pressed',String(!listeningActive&&lesson===value));}}
   function paintStudy(){
+    paintWordAudio();
     $('deck-title').textContent=folderTitle();$('settings-note').textContent=t(session?'running':'choose');
     $('round').textContent=session?t('round',{n:session.round}):t('ready');
     $('mastery').textContent=t('mastery',{n:session?.mastered||0,total:session?.total||selected().length});
@@ -145,10 +166,17 @@
       $('prompt-label').textContent=t(activeMode==='te'?'tePrompt':'typePrompt');$('spelling-word').textContent=w.kana;$('spelling-word').lang='ja';$('spelling-meaning').textContent=w.english;
       if(feedbackKey==='verbReview')$('feedback').textContent=t('verbReview',{word:activeMode==='te'?JapaneseCore.teForm(w):typeName(w.type,lang)});
     }
+    if(audioMode()){
+      $('word-meta').textContent=t('lesson',{n:w.lesson});
+      $('prompt-label').textContent=t(activeMode==='listenWrite'?'listenWritePrompt':'listenMeaningPrompt');
+      $('spelling-word').textContent=checked&&activeMode==='listenMeaning'?w.kana:'♫';$('spelling-word').lang='ja';
+      $('spelling-meaning').textContent=checked?w.english:t('listenReplayHint');
+    }
     paintAnswerPreview();favoriteButton($('favorite-word'),w);
+    if(audioMode()&&!checked)$('favorite-word').setAttribute('aria-label',t(favorites.ids.has(w.id)?'saved':'save'));
   }
   function paintAnswerPreview(){
-    const writing=!!session&&!session.done&&['spelling','te'].includes(activeMode);
+    const writing=!!session&&!session.done&&['spelling','te','listenWrite'].includes(activeMode);
     $('answer-preview').hidden=!writing;document.querySelector('.spelling-prompt').classList.toggle('is-writing',writing);
     if(!writing)return;
     const w=session.current,expected=activeMode==='te'?JapaneseCore.teForm(w):w.kana;
@@ -157,13 +185,24 @@
     $('preview-label').textContent=t(result.state==='correction'?'correctAnswer':result.state==='correct'?'correct':'liveAnswer');
   }
   function renderNewWord(){
+    stopWordAudio();
     $('flashcard').classList.add('is-resetting');
     $('welcome').hidden=true;$('empty').hidden=true;$('complete').hidden=!session.done;$('exercise').hidden=session.done;
     flipped=false;checked=false;hiddenPrompt=false;feedbackKey='';
-    $('card-stage').hidden=activeMode!=='cards';$('card-navigation').hidden=activeMode!=='cards';$('card-actions').hidden=activeMode!=='cards';$('spelling').hidden=activeMode==='cards';$('answer-form').hidden=activeMode==='verbType';$('verb-choices').hidden=activeMode!=='verbType';document.querySelector('.input-note').hidden=activeMode==='verbType';document.querySelectorAll('[data-verb]').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false');});
+    $('card-stage').hidden=activeMode!=='cards';$('card-navigation').hidden=activeMode!=='cards';$('card-actions').hidden=activeMode!=='cards';$('spelling').hidden=activeMode==='cards';$('answer-form').hidden=['verbType','listenMeaning'].includes(activeMode);$('verb-choices').hidden=activeMode!=='verbType';document.querySelector('.input-note').hidden=['verbType','listenMeaning'].includes(activeMode);document.querySelectorAll('[data-verb]').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false');});
+    $('meaning-choices').hidden=activeMode!=='listenMeaning';$('meaning-choices').replaceChildren();
+    if(!session.done&&activeMode==='listenMeaning')JapaneseCore.meaningChoices(session.current,words).forEach(choice=>{
+      const button=document.createElement('button');button.type='button';button.textContent=choice.text;button.lang='en';button.dataset.correct=String(choice.correct);
+      button.addEventListener('click',()=>{
+        if(checked)return;checked=true;feedbackKey=choice.correct?'correct':'incorrect';$('feedback').className=choice.correct?'correct':'incorrect';
+        $('meaning-choices').querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('choice-correct',b.dataset.correct==='true');b.classList.toggle('choice-wrong',b===button&&!choice.correct);b.setAttribute('aria-pressed',String(b===button));});
+        $('next').dataset.correct=String(choice.correct);$('next').hidden=false;paintStudy();$('next').focus({preventScroll:true});
+      });$('meaning-choices').append(button);
+    });
     $('hide-word').hidden=activePrompt!=='japanese';$('answer').value='';$('answer').disabled=false;$('check').disabled=false;$('feedback').className='';$('next').hidden=true;
     paintStudy();void $('flashcard').offsetWidth;$('flashcard').classList.remove('is-resetting');
-    if(session.done)$('again').focus({preventScroll:true});else if(activeMode==='cards')$('flashcard').focus({preventScroll:true});else if(activePrompt==='english')$('answer').focus({preventScroll:true});
+    if(session.done)$('again').focus({preventScroll:true});else if(activeMode==='cards')$('flashcard').focus({preventScroll:true});else if(activeMode==='listenMeaning')$('word-replay').focus({preventScroll:true});else if(activePrompt==='english')$('answer').focus({preventScroll:true});
+    if(!session.done&&(audioMode()||activeMode==='cards'&&autoSpeak))speakCurrent();
   }
   function clearCardMotion(){for(const animation of cardAnimations)animation.cancel();cardAnimations=[];outgoingCard?.remove();outgoingCard=null;$('flashcard').style.transform='';}
   function changeCard(change,direction){
@@ -175,7 +214,7 @@
     const exit=old.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-direction*18}%)`,opacity:0}],{...options,fill:'forwards'});
     const enter=card.animate([{transform:`translateX(${direction*18}%)`,opacity:0},{transform:'translateX(0)',opacity:1}],options);cardAnimations=[exit,enter];exit.finished.then(()=>{old.remove();if(outgoingCard===old)outgoingCard=null;}).catch(()=>{});
   }
-  function start(){const list=selected();if(!list.length||$('start').disabled)return;clearCardMotion();session=new Session(list,Math.random,$('order').value==='random');activeMode=$('mode').value;activeDirection=$('direction').value;activePrompt='english';renderNewWord();}
+  function start(){const list=selected();if(!list.length||$('start').disabled)return;clearCardMotion();session=new Session(list,Math.random,selectedAudioMode()||$('order').value==='random');activeMode=$('mode').value;activeDirection=$('direction').value;activePrompt='english';renderNewWord();}
   function grade(known){if(!session||session.done)return;changeCard(()=>session.grade(known),known?1:-1);}
   function navigateCard(direction){if(!session||session.done||activeMode!=='cards'||session.remaining<2)return;changeCard(()=>session.navigate(direction),direction);}
   function paintAccount(){
@@ -212,7 +251,7 @@
   $('answer-form').addEventListener('submit',event=>{
     event.preventDefault();if(composing||!session||session.done||checked)return;
     if(!$('answer').value.trim()){feedbackKey='enterAnswer';paintStudy();$('answer').focus();return;}
-    checked=true;const correct=activeMode==='te'?JapaneseCore.normalize($('answer').value)===JapaneseCore.teForm(session.current):isCorrect(session.current,$('answer').value);feedbackKey=correct?'correct':activeMode==='te'?'verbReview':'incorrect';$('feedback').className=correct?'correct':'incorrect';$('answer').disabled=true;$('check').disabled=true;$('next').hidden=false;$('next').dataset.correct=String(correct);paintStudy();$('next').focus({preventScroll:true});
+    checked=true;const correct=activeMode==='te'?JapaneseCore.normalize($('answer').value)===JapaneseCore.teForm(session.current):activeMode==='listenWrite'?JapaneseCore.listeningCorrect(session.current,$('answer').value,words):isCorrect(session.current,$('answer').value);feedbackKey=correct?'correct':activeMode==='te'?'verbReview':'incorrect';$('feedback').className=correct?'correct':'incorrect';$('answer').disabled=true;$('check').disabled=true;$('next').hidden=false;$('next').dataset.correct=String(correct);paintStudy();$('next').focus({preventScroll:true});
   });
   $('answer').addEventListener('input',paintAnswerPreview);
   $('answer').addEventListener('compositionstart',()=>{composing=true;});$('answer').addEventListener('compositionend',()=>{paintAnswerPreview();setTimeout(()=>{composing=false;},0);});

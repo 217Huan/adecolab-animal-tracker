@@ -26,6 +26,13 @@
   }
   function matchesVerbPractice(word,mode){return !!teForm(word)&&(mode!=='verbType'||word.kana.endsWith('る'));}
   function answerPreview(typed,checked,correct,expected){return {text:checked&&!correct?expected:(typed||'—'),state:checked?(correct?'correct':'correction'):'typing'};}
+  function listeningKey(text){return normalize(text).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
+  function listeningCorrect(word,answer,words){return words.filter(w=>listeningKey(w.kana)===listeningKey(word.kana)).some(w=>isCorrect(w,answer))||isCorrect(word,answer);}
+  function meaningChoices(word,words,random=Math.random){
+    const key=listeningKey(word.kana),used=new Set([word.english]);
+    const candidates=shuffle(words,random).filter(w=>{if(listeningKey(w.kana)===key||used.has(w.english))return false;used.add(w.english);return true;});
+    return shuffle([word,...candidates.slice(0,3)],random).map(w=>({text:w.english,correct:w===word}));
+  }
   class Session{
     constructor(words,random=Math.random,randomOrder=true){this.random=random;this.randomOrder=randomOrder;this.total=words.length;this.queue=randomOrder?shuffle(words,random):[...words];this.missed=[];this.reviewed=new Set();this.index=0;this.round=1;this.mastered=0;}
     get done(){return this.queue.length===0;}
@@ -45,6 +52,6 @@
       else this.navigate(1);
     }
   }
-  const api={shuffle,selectWords,combineGroups,normalize,isCorrect,teForm,matchesVerbPractice,answerPreview,Session};
+  const api={shuffle,selectWords,combineGroups,normalize,isCorrect,teForm,matchesVerbPractice,answerPreview,listeningCorrect,meaningChoices,Session};
   if(typeof module!=='undefined')module.exports=api;else root.JapaneseCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
