@@ -14,6 +14,14 @@ test('pronunciation uses a Japanese voice, keeps long vowels, and cancels old ca
  f.spoken[1].onstart();assert.equal(f.states.at(-1),'speechPlaying');f.spoken[1].onend();assert.equal(f.states.at(-1),'');
  assert.equal(japaneseVoice([{lang:'en-US'}]),null);assert.equal(spokenKana('〜じ／〜ふん'),'じ、ふん');
 });
+test('automatic voice selection prefers enhanced or Google Japanese over legacy voices',()=>{
+ const legacy={lang:'ja-JP',name:'Microsoft Haruka Desktop',voiceURI:'haruka'},google={lang:'ja-JP',name:'Google 日本語',voiceURI:'google'},enhanced={lang:'ja-JP',name:'Kyoko Enhanced',voiceURI:'enhanced'};
+ assert.equal(japaneseVoice([legacy,google]),google);assert.equal(japaneseVoice([legacy,google,enhanced]),enhanced);
+ assert.equal(japaneseVoice([legacy,google],'haruka'),legacy);assert.equal(japaneseVoice([legacy,google],'missing'),google);
+ assert.equal(japaneseVoice([google,{lang:'en-US',name:'English Neural',voiceURI:'english'}],'english'),google);
+ const f=fixture([legacy,google]);f.speaker.setVoice('haruka');f.speaker.speak('ねこ');assert.equal(f.spoken[0].voice,legacy);
+ f.speaker.setVoice('google');f.speaker.speak('ねこ');assert.equal(f.spoken[1].voice,google);
+});
 test('late-loaded voices play only the latest word and leaving cancels pending speech',()=>{
  const f=fixture([]);f.speaker.speak('いぬ');f.speaker.speak('ねこ');f.setVoices([{lang:'ja-JP'}]);f.events.voiceschanged();assert.deepEqual(f.spoken.map(u=>u.text),['ねこ']);assert.equal(f.timers.size,0);
  f.setVoices([]);f.speaker.speak('いぬ');f.speaker.stop();f.setVoices([{lang:'ja-JP'}]);f.events.voiceschanged();assert.equal(f.spoken.length,1);assert.equal(f.timers.size,0);

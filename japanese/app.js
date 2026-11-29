@@ -22,14 +22,27 @@
   const selectedAudioMode=()=>['listenWrite','listenMeaning'].includes($('mode').value);
   let autoSpeak=true;try{autoSpeak=storage.getItem('adecolab.autoSpeak')!=='false';}catch{}
   $('auto-speak').checked=autoSpeak;
-  const wordSpeaker=new JapaneseSpeech.WordSpeaker(globalThis.speechSynthesis,globalThis.SpeechSynthesisUtterance,state=>{speechState=state;paintWordAudio();});
+  const onSpeechState=state=>{speechState=state;paintWordAudio();};
+  const deviceSpeaker=new JapaneseSpeech.WordSpeaker(globalThis.speechSynthesis,globalThis.SpeechSynthesisUtterance,onSpeechState);
+  const wordSpeaker=new JapaneseSpeech.RecordedWordSpeaker(globalThis.Audio,JapaneseWordAudio.clips,deviceSpeaker,onSpeechState);
+  let preferredVoice='';try{preferredVoice=storage.getItem('adecolab.japaneseVoice')||'';}catch{}
+  wordSpeaker.setVoice(preferredVoice);
+  function paintVoices(){
+    const voices=JapaneseSpeech.japaneseVoices(globalThis.speechSynthesis?.getVoices()||[]);
+    $('word-voice').replaceChildren(new Option(t('recordedVoice'),''),...voices.map(voice=>new Option(voice.name,voice.voiceURI)));
+    const chosen=voices.some(voice=>voice.voiceURI===preferredVoice)?preferredVoice:'';
+    $('word-voice').value=chosen;if(wordSpeaker.voiceURI!==chosen)wordSpeaker.setVoice(chosen);
+    $('word-voice').disabled=false;
+  }
+  globalThis.speechSynthesis?.addEventListener('voiceschanged',paintVoices);
+  $('word-voice').addEventListener('change',()=>{preferredVoice=$('word-voice').value;wordSpeaker.setVoice(preferredVoice);speechState='';try{storage.setItem('adecolab.japaneseVoice',preferredVoice);}catch{}paintWordAudio();speakCurrent();});
   function paintWordAudio(){
     $('word-audio').hidden=!session||session.done||!['cards','listenWrite','listenMeaning'].includes(activeMode);
     $('auto-speak-wrap').hidden=activeMode!=='cards';
     $('speech-status').textContent=speechState?t(speechState):'';
   }
   function stopWordAudio(){wordSpeaker.stop();speechState='';paintWordAudio();}
-  function speakCurrent(){if(!session||session.done)return;$('listening-audio').pause();wordSpeaker.speak(session.current.kana,Number($('word-speed').value));}
+  function speakCurrent(){if(!session||session.done)return;$('listening-audio').pause();wordSpeaker.speakWord(session.current,Number($('word-speed').value));}
   $('word-replay').addEventListener('click',speakCurrent);
   $('word-speed').addEventListener('change',stopWordAudio);
   $('auto-speak').addEventListener('change',()=>{autoSpeak=$('auto-speak').checked;try{storage.setItem('adecolab.autoSpeak',String(autoSpeak));}catch{}if(!autoSpeak)stopWordAudio();});
@@ -227,6 +240,7 @@
     $('account-message').textContent=authBusy?t('working'):accountMessage?t(accountMessage):'';
   }
   function paintLanguage(){
+    paintVoices();
     paintGrammar();paintListening();document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t('pageTitle');paintTheme();
     document.querySelectorAll('[data-text]').forEach(el=>{el.textContent=t(el.dataset.text);});
     document.querySelectorAll('[data-label]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.label));});

@@ -16,7 +16,11 @@
   pairs.listenReplayHint=['每轮随机出题 · 可重复播放，答题后显示词汇','Shuffled each round · Replay as needed; the word appears after you answer'];
   pairs.wordReplay=['♫ 播放日语发音','♫ Play Japanese pronunciation'];
   pairs.autoSpeak=['换卡自动发音','Auto-play on card change'];
-  pairs.speechNote=['使用设备的日语合成语音，声线随设备而异。','Uses your device’s Japanese synthesized voice; voices vary by device.'];
+  pairs.voiceChoice=['日语声线','Japanese voice'];
+  pairs.automaticVoice=['自动选择','Automatic'];
+  pairs.recordedVoice=['免费日语音频 · 四国めたん','Free Japanese audio · Shikoku Metan'];
+  pairs.speechNote=['默认播放预先生成的日语音频，无需付费账号。也可切换到设备声线。','Plays pre-generated Japanese audio by default, with no paid account needed. Device voices are also available.'];
+  pairs.recordingError=['单词音频未能播放，请点击播放重试、检查网络，或切换到设备声线。','Word audio could not play. Select Play to retry, check your connection, or choose a device voice.'];
   pairs.speechUnsupported=['此浏览器不支持朗读，请使用支持语音播放的浏览器。','Speech is unavailable in this browser. Try a browser with speech support.'];
   pairs.speechLoading=['正在载入日语语音…','Loading Japanese voice…'];
   pairs.speechMissing=['未找到日语语音。请在设备语音设置中安装日语语音，刷新后重试。','No Japanese voice found. Install a Japanese voice in your device’s speech settings, then reload.'];
