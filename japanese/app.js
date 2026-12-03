@@ -1,6 +1,6 @@
 (()=>{
   'use strict';
-  const {words,lessons}=JapaneseVocabulary,{Session,selectWords,isCorrect}=JapaneseCore;
+  const {lessons,specialGroups}=JapaneseVocabulary,words=[...JapaneseVocabulary.words,...JapaneseVocabulary.specialWords],{Session,selectWords,isCorrect}=JapaneseCore;
   const {t:translate,typeName}=JapaneseI18n,favoritesAPI=JapaneseFavorites;
   const $=id=>document.getElementById(id),languageKey='adecolab.language';
   let storage;try{storage=localStorage;}catch{storage={getItem:()=>null,setItem:()=>{throw Error('Storage unavailable');}};}
@@ -116,16 +116,19 @@
   function showGrammar(show){if(show){stopWordAudio();showListening(false);paintGrammar();}grammarActive=show;$('grammar-panel').hidden=!show;document.querySelector('.workspace').classList.toggle('grammar-view',show);$('grammar-tab').setAttribute('aria-pressed',String(show));paintFolders();}
   $('grammar-tab').addEventListener('click',()=>showGrammar(true));
   const verbMode=()=>['te','verbType'].includes($('mode').value);
+  const topic=value=>specialGroups.find(group=>group.id===value);
+  const scopeTitle=value=>topic(value)?t(topic(value).key):value==='all'?t('allLessons'):t('lesson',{n:value});
   const selected=()=>($('use-groups').checked?JapaneseCore.combineGroups(words,customGroups):selectWords(words,lesson,verbMode()?'verb':$('pos').value,verbMode()?'all':$('subtype').value)).filter(w=>(!verbMode()||JapaneseCore.matchesVerbPractice(w,$('mode').value))&&(!$('only-favorites').checked||favorites.ids.has(w.id)));
-  const folderTitle=()=>$('use-groups').checked?t('customTitle'):lesson==='all'?t('allLessons'):`${t('lesson',{n:lesson})} · ${lessons[Number(lesson)-1]}`;
+  const folderTitle=()=>$('use-groups').checked?t('customTitle'):topic(lesson)?scopeTitle(lesson):lesson==='all'?t('allLessons'):`${t('lesson',{n:lesson})} · ${lessons[Number(lesson)-1]}`;
   function textCell(row,value,ja=false){const cell=document.createElement('td');cell.textContent=value;if(ja)cell.lang='ja';row.append(cell);return cell;}
   function favoriteButton(button,w,short=false){const saved=favorites.ids.has(w.id);button.textContent=short?(saved?'★':'☆'):t(saved?'saved':'save');button.setAttribute('aria-pressed',String(saved));button.setAttribute('aria-label',t(saved?'removeLabel':'saveLabel',{word:w.kana}));button.disabled=favorites.loading||favorites.saving||favorites.loadFailed;}
   async function toggleFavorite(id){favoriteMessage='';try{await favorites.toggle(id);}catch{favoriteMessage='saveError';}$('favorite-message').textContent=favoriteMessage?t(favoriteMessage):'';}
   function paintList(){
     const list=selected();$('count').textContent=t('wordCount',{n:list.length});$('list-count').textContent=`(${list.length})`;
+    $('topic-note').hidden=!topic(lesson)||$('use-groups').checked;$('topic-note').textContent=topic(lesson)?t(topic(lesson).note):'';
     $('favorite-count').textContent=favorites.ids.size;$('start').disabled=!list.length||(favorites.loading&&$('only-favorites').checked)||favorites.loadFailed;
     $('word-list').replaceChildren();const fragment=document.createDocumentFragment();
-    list.forEach(w=>{const row=document.createElement('tr');textCell(row,w.lesson);textCell(row,w.kana,true);textCell(row,w.romaji);textCell(row,w.english);textCell(row,typeName(w.type,lang));const cell=textCell(row,'');const button=document.createElement('button');button.type='button';favoriteButton(button,w,true);button.addEventListener('click',()=>toggleFavorite(w.id));cell.append(button);fragment.append(row);});$('word-list').append(fragment);
+    list.forEach(w=>{const row=document.createElement('tr');textCell(row,w.specialGroup?scopeTitle(w.specialGroup):w.lesson);textCell(row,w.kana,true);textCell(row,w.romaji);textCell(row,w.english);textCell(row,typeName(w.type,lang)+(w.specialReading?' · '+t('specialReading'):''));const cell=textCell(row,'');const button=document.createElement('button');button.type='button';favoriteButton(button,w,true);button.addEventListener('click',()=>toggleFavorite(w.id));cell.append(button);fragment.append(row);});$('word-list').append(fragment);
     if(!session){$('welcome').hidden=!list.length;$('empty').hidden=!!list.length;}
     if(session&&!session.done)favoriteButton($('favorite-word'),session.current);
   }
@@ -139,7 +142,7 @@
     paintGroups();paintList();paintStudy();
   }
   function paintGroups(){
-    $('custom-groups').replaceChildren();customGroups.forEach((group,index)=>{const button=document.createElement('button');button.type='button';button.textContent=`${group.lesson==='all'?t('allLessons'):t('lesson',{n:group.lesson})} · ${group.pos==='all'?t('allTypes'):t(group.pos)} · ${group.type==='all'?t('allCategories'):typeName(group.type,lang)} ×`;button.setAttribute('aria-label',button.textContent+' · '+t('removeGroup'));button.addEventListener('click',()=>{customGroups.splice(index,1);resetSelection();});$('custom-groups').append(button);});
+    $('custom-groups').replaceChildren();customGroups.forEach((group,index)=>{const button=document.createElement('button');button.type='button';button.textContent=`${scopeTitle(group.lesson)} · ${group.pos==='all'?t('allTypes'):t(group.pos)} · ${group.type==='all'?t('allCategories'):typeName(group.type,lang)} ×`;button.setAttribute('aria-label',button.textContent+' · '+t('removeGroup'));button.addEventListener('click',()=>{customGroups.splice(index,1);resetSelection();});$('custom-groups').append(button);});
   }
   $('add-group').addEventListener('click',()=>{const group={lesson,pos:verbMode()?'verb':$('pos').value,type:verbMode()?'all':$('subtype').value};if(!customGroups.some(g=>JSON.stringify(g)===JSON.stringify(group)))customGroups.push(group);resetSelection();});
   $('use-groups').addEventListener('change',resetSelection);
@@ -148,12 +151,12 @@
     $('subtype').replaceChildren(new Option(t('allCategories'),'all'),...types.map(type=>new Option(typeName(type,lang),type)));
     if(types.includes(current))$('subtype').value=current;if(reset)resetSelection();
   }
-  ['all',1,2,3,4,5,6,7,8].forEach(value=>{
+  ['all',1,2,3,4,5,6,7,8,...specialGroups.map(group=>group.id)].forEach(value=>{
     const button=document.createElement('button');button.type='button';button.dataset.lesson=value;
     const title=document.createElement('span'),sub=document.createElement('small');button.append(title,sub);folderButtons.push({value,button,title,sub});
-    button.addEventListener('click',()=>{showGrammar(false);showListening(false);lesson=value;paintFolders();updateTypes();});$('folders').append(button);
+    button.addEventListener('click',()=>{showGrammar(false);showListening(false);lesson=value;if(topic(value)){$('pos').value='all';$('subtype').value='all';if(verbMode())$('mode').value='cards';}paintFolders();updateTypes();});$(topic(value)?'special-folders':'folders').append(button);
   });
-  function paintFolders(){for(const {value,button,title,sub} of folderButtons){title.textContent=value==='all'?t('allLessons'):t('lesson',{n:value});sub.textContent=value==='all'?t('total',{n:words.length}):lessons[value-1];button.classList.toggle('active',!listeningActive&&!grammarActive&&lesson===value);button.setAttribute('aria-pressed',String(!listeningActive&&lesson===value));}}
+  function paintFolders(){for(const {value,button,title,sub} of folderButtons){title.textContent=scopeTitle(value);sub.textContent=topic(value)?t('wordCount',{n:selectWords(words,value).length}):value==='all'?t('total',{n:JapaneseVocabulary.words.length}):lessons[value-1];button.classList.toggle('active',!listeningActive&&!grammarActive&&lesson===value);button.setAttribute('aria-pressed',String(!listeningActive&&!grammarActive&&lesson===value));}}
   function paintStudy(){
     paintWordAudio();
     $('deck-title').textContent=folderTitle();$('settings-note').textContent=t(session?'running':'choose');
@@ -163,7 +166,7 @@
     $('progress').max=session?.total||1;$('progress').value=session?.mastered||0;
     if(!session)return;
     if(session.done){$('complete-text').textContent=t('completeText',{total:session.total,round:session.round});return;}
-    const w=session.current;$('word-meta').textContent=`${t('lesson',{n:w.lesson})} · ${activeMode==='verbType'?'':typeName(w.type,lang)}`;
+    const w=session.current,wordScope=w.specialGroup?scopeTitle(w.specialGroup):t('lesson',{n:w.lesson});$('word-meta').textContent=`${wordScope} · ${activeMode==='verbType'?'':typeName(w.type,lang)}`+(w.specialReading?' · '+t('specialReading'):'');
     const frontJapanese=activeDirection==='japanese';
     for(const [prefix,isJapanese] of [['card',frontJapanese],['card-back',!frontJapanese]]){
       $(`${prefix}-label`).textContent=isJapanese?'日本語':'ENGLISH';$(`${prefix}-main`).textContent=isJapanese?w.kana:w.english;$(`${prefix}-main`).lang=isJapanese?'ja':'en';$(`${prefix}-reading`).textContent=isJapanese?w.romaji:'';
@@ -180,7 +183,7 @@
       if(feedbackKey==='verbReview')$('feedback').textContent=t('verbReview',{word:activeMode==='te'?JapaneseCore.teForm(w):typeName(w.type,lang)});
     }
     if(audioMode()){
-      $('word-meta').textContent=t('lesson',{n:w.lesson});
+      $('word-meta').textContent=wordScope;
       $('prompt-label').textContent=t(activeMode==='listenWrite'?'listenWritePrompt':'listenMeaningPrompt');
       $('spelling-word').textContent=checked&&activeMode==='listenMeaning'?w.kana:'♫';$('spelling-word').lang='ja';
       $('spelling-meaning').textContent=checked?w.english:t('listenReplayHint');
@@ -204,7 +207,7 @@
     flipped=false;checked=false;hiddenPrompt=false;feedbackKey='';
     $('card-stage').hidden=activeMode!=='cards';$('card-navigation').hidden=activeMode!=='cards';$('card-actions').hidden=activeMode!=='cards';$('spelling').hidden=activeMode==='cards';$('answer-form').hidden=['verbType','listenMeaning'].includes(activeMode);$('verb-choices').hidden=activeMode!=='verbType';document.querySelector('.input-note').hidden=['verbType','listenMeaning'].includes(activeMode);document.querySelectorAll('[data-verb]').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false');});
     $('meaning-choices').hidden=activeMode!=='listenMeaning';$('meaning-choices').replaceChildren();
-    if(!session.done&&activeMode==='listenMeaning')JapaneseCore.meaningChoices(session.current,words).forEach(choice=>{
+    if(!session.done&&activeMode==='listenMeaning')JapaneseCore.meaningChoices(session.current,words.filter(w=>w.specialGroup===session.current.specialGroup)).forEach(choice=>{
       const button=document.createElement('button');button.type='button';button.textContent=choice.text;button.lang='en';button.dataset.correct=String(choice.correct);
       button.addEventListener('click',()=>{
         if(checked)return;checked=true;feedbackKey=choice.correct?'correct':'incorrect';$('feedback').className=choice.correct?'correct':'incorrect';
@@ -244,7 +247,7 @@
     paintGrammar();paintListening();document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=t('pageTitle');paintTheme();
     document.querySelectorAll('[data-text]').forEach(el=>{el.textContent=t(el.dataset.text);});
     document.querySelectorAll('[data-label]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.label));});
-    $('lesson-header').textContent=lang==='zh'?'单元':'Lesson';$('language').textContent=lang==='zh'?'English':'中文';$('language').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换为中文');
+    $('lesson-header').textContent=lang==='zh'?'单元 / 专题':'Lesson / topic';$('language').textContent=lang==='zh'?'English':'中文';$('language').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换为中文');
     $('answer').placeholder=t('placeholder');$('folders').setAttribute('aria-label',t('folders'));$('progress').setAttribute('aria-label',t('progress'));paintFolders();paintGroups();updateTypes(false);paintList();paintStudy();paintAccount();$('favorite-message').textContent=favoriteMessage?t(favoriteMessage):'';
   }
   favorites.changed=()=>{paintList();paintStudy();paintAccount();};

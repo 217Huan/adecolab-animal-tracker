@@ -4,10 +4,11 @@
     for(let i=result.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
     return result;
   }
+  function matchesScope(word,scope){return scope==='all'?!word.specialGroup:word.specialGroup?word.specialGroup===scope:word.lesson===Number(scope);}
   function selectWords(words,lesson='all',pos='all',type='all'){
-    return words.filter(w=>(lesson==='all'||w.lesson===Number(lesson))&&(pos==='all'||w.pos===pos)&&(type==='all'||w.type===type));
+    return words.filter(w=>matchesScope(w,lesson)&&(pos==='all'||w.pos===pos)&&(type==='all'||w.type===type));
   }
-  function combineGroups(words,groups){return words.filter(w=>groups.some(g=>(g.lesson==='all'||w.lesson===Number(g.lesson))&&(g.pos==='all'||w.pos===g.pos)&&(g.type==='all'||w.type===g.type)));}
+  function combineGroups(words,groups){return words.filter(w=>groups.some(g=>matchesScope(w,g.lesson)&&(g.pos==='all'||w.pos===g.pos)&&(g.type==='all'||w.type===g.type)));}
   function normalize(text){return String(text).normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'');}
   function isCorrect(word,answer){const value=normalize(answer);return !!value&&word.answers.some(a=>normalize(a)===value);}
   function teForm(word){

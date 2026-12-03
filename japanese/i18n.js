@@ -9,6 +9,16 @@
     account:['个人账号','Your account'],email:['邮箱','Email'],password:['密码（至少 8 位）','Password (at least 8 characters)'],login:['登录','Sign in'],signup:['注册','Create account'],logout:['退出登录','Sign out'],forgot:['忘记密码','Reset password'],updatePassword:['设置新密码','Set new password'],accountHelp:['注册后请查收确认邮件。登录后每个账号单独保存收藏；访客收藏不会自动并入账号。','After signing up, check your confirmation email. Each account has its own favorites; guest favorites are kept separate.'],notConfigured:['账号服务尚未启用。你仍可使用访客收藏和收藏练习。','Accounts are not enabled yet. Guest favorites and favorites practice are available.'],connecting:['正在连接账号服务…','Connecting to account service…'],authUnavailable:['账号服务连接失败。请检查网络后重试。','Could not connect to accounts. Check your connection and retry.'],authError:['操作未完成。请检查邮箱、密码、邮件确认状态和网络后重试。','Could not complete the request. Check your email, password, email confirmation and connection, then retry.'],confirmEmail:['注册请求已提交，请查收确认邮件后登录。','Sign-up request submitted. Check your email to confirm your account, then sign in.'],resetSent:['若该邮箱已注册，你将收到重置密码邮件。','If an account exists for that email, you will receive a password reset message.'],passwordUpdated:['密码已更新。','Password updated.'],working:['正在处理…','Working…'],recovery:['请在密码框中输入新密码，再点击「设置新密码」。','Enter a new password below, then select Set new password.']
   };
   pairs.teMode=['动词て形练习','Verb te-form'];
+  pairs.specialFolders=['专题词汇','Special word groups'];
+  pairs.specialMonths=['月份读法','Months'];
+  pairs.specialDates=['日期读法','Calendar dates'];
+  pairs.specialWeekdays=['星期读法','Weekdays'];
+  pairs.specialDirections=['上下左右 · 东南西北','Position & compass directions'];
+  pairs.specialReading=['重点读法','Reading to remember'];
+  pairs.monthsNote=['月份专题：1–12月。特别留意4、7、9月的读法；这里练习的是月份名称，不是持续几个月。','Months 1–12. Pay special attention to months 4, 7 and 9. These are calendar month names, not durations.'];
+  pairs.datesNote=['日期专题：1–31日。重点记忆1–10、14、20、24日，并留意7、9相关的读法。这里表示几号，不是持续几天。','Calendar dates 1–31. Focus on days 1–10, 14, 20 and 24, and readings involving 7 and 9. These mean dates of the month, not durations in days.'];
+  pairs.weekdaysNote=['星期专题：周一至周日，可按列表顺序学习，也可打乱抽测。','Monday through Sunday. Study in list order or shuffle for a quiz.'];
+  pairs.directionsNote=['方位专题：上、下、左、右，以及东、南、西、北。这里练习位置和方向的名词读法。','Up, down, left, right, east, south, west and north. Practice the noun readings for positions and directions.'];
   pairs.listenWrite=['听音写日语','Listen & write Japanese'];
   pairs.listenMeaning=['听音选英文释义','Listen & choose English'];
   pairs.listenWritePrompt=['听发音，写出日语词汇','Listen and write the Japanese word'];
@@ -64,6 +74,8 @@
   pairs.browseHint=['左右滑动切词 · 不改变掌握进度','Swipe to browse · progress stays unchanged'];
   pairs.placeholder=['输入平假名或片假名','Enter hiragana or katakana'];
   pairs.inputHelp=['请用平假名或片假名拼写，可使用日语键盘或设备的手写输入法。な形容词可带「な」；后缀的「〜」可省略。罗马字用于辅助发音。空格、标点和符号（包括 〜、～、~）不影响判分；日语字符及顺序必须正确。','Write the answer in hiragana or katakana, using a Japanese keyboard or your device’s handwriting input. Na-adjectives may include な. The suffix marker 〜 is optional. Romaji is a pronunciation aid. Spaces, punctuation and symbols (including 〜, ～ and ~) are ignored; Japanese characters and their order must still be correct.'];
+  pairs.scope[0]+=' 另设月份、日期、星期及方位专题；这些补充词条不计入原单元词表。';
+  pairs.scope[1]+=' Separate supplementary topics cover months, calendar dates, weekdays and directions; these entries are outside the original lesson lists.';
   const messages={zh:{},en:{}};for(const [key,[zh,en]] of Object.entries(pairs)){messages.zh[key]=zh;messages.en[key]=en;}
   const types={ '名词':'Noun','代词 / 疑问词':'Pronoun / question word','后缀 / 计数':'Suffix / counter','表达':'Expression','指示词 / 疑问词':'Demonstrative / question word','い形容词':'い-adjective','表达 / 后缀':'Expression / suffix','う动词':'う-verb','る动词':'る-verb','不规则动词':'Irregular verb','副词 / 表达':'Adverb / expression','代词 / 副词 / 表达':'Pronoun / adverb / expression','な形容词':'な-adjective','动词表达':'Verb expression','副词 / 表达 / 计数':'Adverb / expression / counter'};
   function t(lang,key,values={}){let result=messages[lang]?.[key]||messages.en[key]||key;for(const [k,v] of Object.entries(values))result=result.replaceAll('{'+k+'}',String(v));return result;}

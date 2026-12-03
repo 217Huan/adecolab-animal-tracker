@@ -53,11 +53,18 @@ def main():
                         acceleration_mode='CPU', cpu_num_threads=2)
     with VoiceModelFile.open(str(TOOLS / '0.vvm')) as model:
         synth.load_voice_model(model)
-    clips, records, reused = {}, [], {}
+    cache_file=ROOT / 'tmp/existing-word-audio.json'
+    existing=json.loads(cache_file.read_text(encoding='utf-8-sig'))['clips'] if cache_file.exists() else {}
+    log_file=TOOLS / 'generation.json'
+    records=json.loads(log_file.read_text(encoding='utf-8')) if existing and log_file.exists() else []
+    clips, reused = {}, {}
     for index, word in enumerate(words):
         kana = plain(word['kana'])
         text = kana if '〜' in word['kana'] else plain(word['written'])
         key = (text, kana)
+        if word['id'] in existing and (ROOT / existing[word['id']]['file']).exists():
+            clips[word['id']]=reused[key]=existing[word['id']]
+            continue
         if key in reused:
             clips[word['id']] = reused[key]
             continue

@@ -16,6 +16,11 @@ Credit: **VOICEVOX:四国めたん** (normal style, ID 2).
   Anyone reusing these files must also comply with the software and voice library
   terms and include the required credit. No character illustrations are used.
 
+The 2026-12-02 expansion covers the 58 supplementary calendar/direction entries
+as well as the original 442 words. Seven weekday clips are reused, resulting in
+500 word-ID mappings and 483 unique MP3s. Supplementary readings use the same
+voice, attribution, speed controls and no-fee playback as the original entries.
+
 Generation uses the official CPU runtime and Open JTalk dictionary, with two CPU
 threads. Source text comes from the existing Lessons 1–8 vocabulary bank. Written
 forms provide dictionary context when their reading matches the listed kana;

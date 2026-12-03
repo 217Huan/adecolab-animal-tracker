@@ -537,6 +537,16 @@
     return result;
   }
   words.forEach(w=>{w.kana=kanaDisplay(w.reading);w.romaji=kanaToRomaji(w.kana);});
-  const data={words,kanaToRomaji,lessons:['New Friends','Shopping','Making a Date','The First Date','A Trip to Okinawa',"A Day in Robert’s Life",'Family Picture','Barbecue']};
+  const specialGroups=[{id:'months',key:'specialMonths',note:'monthsNote'},{id:'dates',key:'specialDates',note:'datesNote'},{id:'weekdays',key:'specialWeekdays',note:'weekdaysNote'},{id:'directions',key:'specialDirections',note:'directionsNote'}];
+  const specialWords=[];
+  function special(group,number,reading,english,written,specialReading=false){specialWords.push({id:`8-${1000+specialGroups.findIndex(g=>g.id===group)*100+number}`,lesson:null,specialGroup:group,number,pos:'noun',type:'名词',reading,kana:reading,romaji:kanaToRomaji(reading),english,written,answers:[reading],specialReading});}
+  const months=['いちがつ','にがつ','さんがつ','しがつ','ごがつ','ろくがつ','しちがつ','はちがつ','くがつ','じゅうがつ','じゅういちがつ','じゅうにがつ'];
+  const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  months.forEach((reading,index)=>special('months',index+1,reading,`${monthNames[index]} (month ${index+1})`,`${index+1}月`,[4,7,9].includes(index+1)));
+  const dates=['ついたち','ふつか','みっか','よっか','いつか','むいか','なのか','ようか','ここのか','とおか','じゅういちにち','じゅうににち','じゅうさんにち','じゅうよっか','じゅうごにち','じゅうろくにち','じゅうしちにち','じゅうはちにち','じゅうくにち','はつか','にじゅういちにち','にじゅうににち','にじゅうさんにち','にじゅうよっか','にじゅうごにち','にじゅうろくにち','にじゅうしちにち','にじゅうはちにち','にじゅうくにち','さんじゅうにち','さんじゅういちにち'];
+  dates.forEach((reading,index)=>{const n=index+1,suffix=n>=11&&n<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');special('dates',n,reading,`${n}${suffix} (day of the month)`,`${n}日`,n<=10||[14,17,19,20,24,27,29].includes(n));});
+  [['げつようび','Monday','月曜日'],['かようび','Tuesday','火曜日'],['すいようび','Wednesday','水曜日'],['もくようび','Thursday','木曜日'],['きんようび','Friday','金曜日'],['どようび','Saturday','土曜日'],['にちようび','Sunday','日曜日']].forEach(([reading,english,written],index)=>special('weekdays',index+1,reading,english,written));
+  [['うえ','up; above','上'],['した','down; below','下'],['ひだり','left','左'],['みぎ','right','右'],['ひがし','east','東'],['みなみ','south','南'],['にし','west','西'],['きた','north','北']].forEach(([reading,english,written],index)=>special('directions',index+1,reading,english,written));
+  const data={words,specialWords,specialGroups,kanaToRomaji,lessons:['New Friends','Shopping','Making a Date','The First Date','A Trip to Okinawa',"A Day in Robert’s Life",'Family Picture','Barbecue']};
   if(typeof module!=='undefined')module.exports=data;else root.JapaneseVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this);

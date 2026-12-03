@@ -9,7 +9,7 @@ for(const file of files){const target=path.join(output,file);fs.mkdirSync(path.d
 const audioFiles=new Set();
 for(const pack of fs.readdirSync(path.join(root,'japanese/audio-data')).filter(name=>/^pack-\d+\.json$/.test(name))){
   for(const [name,base64] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'japanese/audio-data',pack),'utf8')))){
-    if(!/^\d+-\d+\.mp3$/.test(name)||audioFiles.has(name))throw Error('Invalid or duplicate audio entry: '+name);
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)+\.mp3$/.test(name)||audioFiles.has(name))throw Error('Invalid or duplicate audio entry: '+name);
     const target=path.join(output,'japanese/audio',name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,Buffer.from(base64,'base64'));audioFiles.add(name);
   }
 }

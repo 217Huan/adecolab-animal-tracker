@@ -3,6 +3,7 @@
 Run `node scripts/build-static.cjs` and serve `dist/` with a static server. The build decodes bundled word audio into individual MP3s. The original tracker scripts are unchanged; an additional navigation script shares the language preference. Personal accounts require Supabase configuration; see [ACCOUNT_SETUP.md](ACCOUNT_SETUP.md).
 
 - 442 lesson-specific vocabulary entries from GENKI I third edition lessons 1–8. Includes lesson 1 Additional Vocabulary; excludes later lessons, reading-section vocabulary and separate Useful Expressions pages.
+- Four separate supplementary groups add 58 entries for months, calendar dates, weekdays, and position/compass directions. Each supports cards, spelling, listening quizzes, favorites and custom sets. All lessons still contains the original 442 entries. See SPECIAL_GROUPS.md for sources and reserved IDs.
 - Lesson folders, cross-lesson part-of-speech filters, and finer verb/adjective categories.
 - Reversible English/Japanese flashcards; unknown cards repeat until mastered.
 - Each new flashcard automatically plays its pre-generated VOICEVOX:四国めたん word audio once. Replay, 0.75×/1×/1.25× speed, and a persistent card auto-play toggle are provided. Flipping, changing language or saving a favorite does not replay audio. Rapid navigation cancels old clips; leaving study or hiding the page stops playback. No paid API, account or key is required. These are synthesized audio files, not human recordings; see WORD_AUDIO_SOURCES.md.

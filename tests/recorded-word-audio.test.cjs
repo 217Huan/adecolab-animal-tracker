@@ -16,7 +16,7 @@ test('recording failures never silently revert to mechanical speech; device voic
  f.speaker.setVoice('');f.speaker.speakWord(w);assert.equal(f.instances.length,2);
 });
 test('every vocabulary entry has a nonempty local MP3 with a measured duration and voice credit',()=>{
- const {words}=require('../japanese/vocabulary.js'),data=require('../japanese/word-audio.js');assert.equal(Object.keys(data.clips).length,words.length);assert.equal(data.credit,'VOICEVOX:四国めたん');
+ const v=require('../japanese/vocabulary.js'),words=[...v.words,...v.specialWords],data=require('../japanese/word-audio.js');assert.equal(Object.keys(data.clips).length,words.length);assert.equal(data.credit,'VOICEVOX:四国めたん');
  const audio=new Map();for(const name of fs.readdirSync('japanese/audio-data'))for(const [file,base64] of Object.entries(JSON.parse(fs.readFileSync('japanese/audio-data/'+name,'utf8'))))audio.set(file,Buffer.from(base64,'base64'));
- for(const word of words){const clip=data.clips[word.id];assert.ok(clip,word.id);assert.match(clip.file,/^japanese\/audio\/\d+-\d+\.mp3$/);assert.ok(clip.duration>.15&&clip.duration<12,word.id);const bytes=audio.get(clip.file.split('/').pop());assert.ok(bytes&&bytes.length>500);assert.ok(bytes.subarray(0,3).toString()==='ID3'||bytes[0]===255);}
+ for(const word of words){const clip=data.clips[word.id];assert.ok(clip,word.id);assert.match(clip.file,/^japanese\/audio\/[a-z0-9]+(?:-[a-z0-9]+)+\.mp3$/);assert.ok(clip.duration>.15&&clip.duration<12,word.id);const bytes=audio.get(clip.file.split('/').pop());assert.ok(bytes&&bytes.length>500);assert.ok(bytes.subarray(0,3).toString()==='ID3'||bytes[0]===255);}
 });
