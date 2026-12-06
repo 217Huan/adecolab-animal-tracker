@@ -69,9 +69,11 @@
   pairs.reading=['读音（罗马字）','Pronunciation (romaji)'];
   pairs.start=['开始学习 ↗','Start studying ↗'];
   pairs.flip=['点击翻面 ↻','Click to flip ↻'];
-  pairs.previousCard=['浏览上一张未评分卡片','Browse previous ungraded card'];
-  pairs.nextCard=['浏览下一张未评分卡片','Browse next ungraded card'];
-  pairs.browseHint=['左右滑动切词 · 不改变掌握进度','Swipe to browse · progress stays unchanged'];
+  pairs.previousCard=['浏览上一张卡片','Browse previous card'];
+  pairs.nextCard=['浏览下一张卡片','Browse next card'];
+  pairs.browseHint=['左右浏览本轮卡片 · 已评分卡片可回看，不重复计分','Browse this round · graded cards stay available without counting twice'];
+  pairs.reviewedKnown=['本轮已标记「知道」，可回看，不重复计分。','Already marked Got it this round. Review without counting twice.'];
+  pairs.reviewedUnknown=['本轮已标记「不知道」，可回看，下一轮会再练。','Already marked Not yet this round. Review now; this word repeats next round.'];
   pairs.placeholder=['输入平假名或片假名','Enter hiragana or katakana'];
   pairs.inputHelp=['请用平假名或片假名拼写，可使用日语键盘或设备的手写输入法。な形容词可带「な」；后缀的「〜」可省略。罗马字用于辅助发音。空格、标点和符号（包括 〜、～、~）不影响判分；日语字符及顺序必须正确。','Write the answer in hiragana or katakana, using a Japanese keyboard or your device’s handwriting input. Na-adjectives may include な. The suffix marker 〜 is optional. Romaji is a pronunciation aid. Spaces, punctuation and symbols (including 〜, ～ and ~) are ignored; Japanese characters and their order must still be correct.'];
   pairs.scope[0]+=' 另设月份、日期、星期及方位专题；这些补充词条不计入原单元词表。';

@@ -39,14 +39,16 @@
     get done(){return this.queue.length===0;}
     get current(){return this.queue[this.index];}
     get remaining(){return this.queue.length-this.reviewed.size;}
+    get currentResult(){return this.reviewed.has(this.index)?!this.missed.includes(this.current):null;}
     navigate(direction){
-      // Keep this round's order immutable. Only the cursor moves, skipping graded cards.
-      if(this.remaining<1)return;
+      // Browse the fixed round order, including cards that have already been graded.
+      if(this.done)return;
       const step=direction>0?1:-1;
-      do{this.index=(this.index+step+this.queue.length)%this.queue.length;}while(this.reviewed.has(this.index));
+      this.index=(this.index+step+this.queue.length)%this.queue.length;
     }
     grade(known){
       if(this.done)throw new Error('Session is complete');
+      if(this.reviewed.has(this.index))return;
       if(known)this.mastered++;else this.missed.push(this.current);
       this.reviewed.add(this.index);
       if(this.remaining===0){const missed=new Set(this.missed),next=this.queue.filter(word=>missed.has(word));this.queue=this.randomOrder?shuffle(next,this.random):next;this.missed=[];this.reviewed.clear();this.index=0;if(this.queue.length)this.round++;}

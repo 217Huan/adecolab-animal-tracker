@@ -20,3 +20,10 @@ test('listening writing conceals answers before grading and plays even with card
  f.$('answer').value='ね';f.run('paintAnswerPreview()');assert.equal(f.$('preview-text').textContent,'ね');
  f.run("checked=true;feedbackKey='incorrect';paintStudy()");assert.equal(f.$('preview-text').textContent,'ねこ');assert.equal(f.$('answer-preview').dataset.state,'correction');
 });
+test('reviewed flashcards show their grade, prevent double scoring and leave arrows enabled',()=>{
+ const f=appFixture('cards');f.run('renderNewWord();session.grade(true);renderNewWord();session.navigate(-1);renderNewWord()');
+ assert.equal(f.$('known').disabled,true);assert.equal(f.$('unknown').disabled,true);
+ assert.equal(f.$('card-review-state').hidden,false);assert.equal(f.$('card-review-state').textContent,'reviewedKnown');
+ assert.equal(f.$('previous-card').disabled,false);assert.equal(f.$('next-card').disabled,false);
+ f.run('session.navigate(1);renderNewWord()');assert.equal(f.$('known').disabled,false);assert.equal(f.$('unknown').disabled,false);assert.equal(f.$('card-review-state').hidden,true);
+});

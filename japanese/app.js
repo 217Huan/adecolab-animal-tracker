@@ -174,7 +174,11 @@
     $('flashcard').classList.toggle('is-flipped',flipped);$('flashcard').setAttribute('aria-pressed',String(flipped));
     $('flashcard').querySelector('.card-front').setAttribute('aria-hidden',String(flipped));$('flashcard').querySelector('.card-back').setAttribute('aria-hidden',String(!flipped));
     $('flashcard').setAttribute('aria-label',t('flipLabel',{text:(frontJapanese!==flipped)?`${w.kana}, ${w.romaji}`:w.english}));
-    const onlyOne=session.remaining<2;for(const id of ['previous-card','next-card'])$(id).disabled=onlyOne;
+    const onlyOne=session.queue.length<2;for(const id of ['previous-card','next-card'])$(id).disabled=onlyOne;
+    const reviewed=session.currentResult!==null;
+    for(const id of ['known','unknown'])$(id).disabled=reviewed;
+    $('card-review-state').hidden=activeMode!=='cards'||!reviewed;
+    $('card-review-state').textContent=reviewed?t(session.currentResult?'reviewedKnown':'reviewedUnknown'):'';
     $('prompt-label').textContent=t(activePrompt==='japanese'?'look':'fromEnglish');$('hide-word').textContent=t(hiddenPrompt?'show':'hide');
     $('spelling-word').textContent=activePrompt==='japanese'?(hiddenPrompt?'••••••':w.kana):w.english;$('spelling-word').lang=activePrompt==='japanese'?'ja':'en';$('spelling-meaning').textContent=activePrompt==='japanese'?w.english:'';
     $('feedback').textContent=feedbackKey?t(feedbackKey,{word:w.kana,reading:w.romaji,meaning:w.english}):'';
@@ -231,8 +235,8 @@
     const enter=card.animate([{transform:`translateX(${direction*18}%)`,opacity:0},{transform:'translateX(0)',opacity:1}],options);cardAnimations=[exit,enter];exit.finished.then(()=>{old.remove();if(outgoingCard===old)outgoingCard=null;}).catch(()=>{});
   }
   function start(){const list=selected();if(!list.length||$('start').disabled)return;clearCardMotion();session=new Session(list,Math.random,selectedAudioMode()||$('order').value==='random');activeMode=$('mode').value;activeDirection=$('direction').value;activePrompt='english';renderNewWord();}
-  function grade(known){if(!session||session.done)return;changeCard(()=>session.grade(known),known?1:-1);}
-  function navigateCard(direction){if(!session||session.done||activeMode!=='cards'||session.remaining<2)return;changeCard(()=>session.navigate(direction),direction);}
+  function grade(known){if(!session||session.done||session.currentResult!==null)return;changeCard(()=>session.grade(known),known?1:-1);}
+  function navigateCard(direction){if(!session||session.done||activeMode!=='cards'||session.queue.length<2)return;changeCard(()=>session.navigate(direction),direction);}
   function paintAccount(){
     $('email').required=!recovery;$('password').autocomplete=recovery?'new-password':'current-password';
     $('account-status').textContent=favorites.loading?t('loading'):favorites.loadFailed?t('loadError'):favorites.user?t('signedIn',{email:favorites.user.email||''}):t('guest');
