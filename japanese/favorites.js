@@ -1,7 +1,7 @@
 (function(root){
-  function favoriteGroups(words,ids,by='lesson'){
+  function favoriteGroups(words,ids,by='lesson',pos='all'){
     const groups=new Map(),topics=[...new Set(words.filter(w=>w.specialGroup).map(w=>w.specialGroup))];
-    for(const word of words){if(!ids.has(word.id))continue;const key=by==='pos'?word.pos:word.specialGroup||String(word.lesson);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(word);}
+    for(const word of words){if(!ids.has(word.id)||(pos!=='all'&&word.pos!==pos))continue;const key=by==='pos'?word.pos:word.specialGroup||String(word.lesson);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(word);}
     const rank=key=>by==='pos'?['noun','verb','adjective','other'].indexOf(key):/^[1-8]$/.test(key)?Number(key):9+topics.indexOf(key);
     return [...groups].sort(([a],[b])=>rank(a)-rank(b)).map(([key,words])=>({key,words}));
   }

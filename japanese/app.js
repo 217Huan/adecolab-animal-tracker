@@ -117,16 +117,18 @@
   function showGrammar(show){if(show){showFavorites(false);stopWordAudio();showListening(false);paintGrammar();}grammarActive=show;$('grammar-panel').hidden=!show;document.querySelector('.workspace').classList.toggle('grammar-view',show);$('grammar-tab').setAttribute('aria-pressed',String(show));paintFolders();}
   $('grammar-tab').addEventListener('click',()=>showGrammar(true));
   function paintSavedWords(){
-    $('all-favorite-count').textContent=favorites.ids.size;$('favorites-total').textContent=t('wordCount',{n:favorites.ids.size});
+    const pos=$('favorites-pos').value,by=$('favorites-sort').value,groups=favoritesAPI.favoriteGroups(words,favorites.ids,by,pos);
+    const shown=groups.reduce((count,group)=>count+group.words.length,0);
+    $('all-favorite-count').textContent=favorites.ids.size;$('favorites-total').textContent=pos==='all'?t('wordCount',{n:shown}):t('favoritesShown',{n:shown,total:favorites.ids.size});
     $('favorites-message').textContent=favoriteMessage?t(favoriteMessage):'';
     $('favorites-retry').hidden=!favorites.loadFailed;$('favorites-retry').disabled=favorites.loading||favorites.saving;
-    const state=favorites.loading?'loading':favorites.loadFailed?'loadError':!favorites.ids.size?'favoritesEmpty':favorites.saving?'saving':'';
+    const state=favorites.loading?'loading':favorites.loadFailed?'loadError':!favorites.ids.size?'favoritesEmpty':!shown?'favoritesFilterEmpty':favorites.saving?'saving':'';
     $('favorites-state').textContent=state?t(state):'';$('favorites-sort').disabled=favorites.loading||favorites.loadFailed||favorites.saving;
+    $('favorites-pos').disabled=favorites.loading||favorites.loadFailed||favorites.saving;
     const container=$('saved-groups');
     if(favorites.saving){container.querySelectorAll('[data-favorite-remove]').forEach(button=>{button.disabled=true;});return;}
     container.replaceChildren();if(favorites.loading||favorites.loadFailed)return;
-    const by=$('favorites-sort').value;
-    for(const group of favoritesAPI.favoriteGroups(words,favorites.ids,by)){
+    for(const group of groups){
       const section=document.createElement('section');section.className='saved-group';
       const heading=document.createElement('h3');heading.textContent=(by==='pos'?t(group.key):scopeTitle(group.key))+' · '+group.words.length;
       const list=document.createElement('ul');list.className='saved-words';
@@ -146,6 +148,7 @@
   }
   $('favorites-tab').addEventListener('click',()=>showFavorites(true));
   $('favorites-sort').addEventListener('change',paintSavedWords);
+  $('favorites-pos').addEventListener('change',paintSavedWords);
   $('favorites-retry').addEventListener('click',()=>syncUser(favorites.user,true));
   const verbMode=()=>['te','verbType'].includes($('mode').value);
   const topic=value=>specialGroups.find(group=>group.id===value);

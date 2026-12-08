@@ -24,6 +24,8 @@
 .favorites-panel, .saved-word > div { min-width:0; }
 .saved-tab { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px; }
 .favorites-sort { display:block;max-width:280px; }
+.favorites-controls { display:flex;flex-wrap:wrap;gap:16px; }
+.favorites-controls > label { flex:1 1 200px;min-width:0;width:100%; }
 .favorites-sort select { display:block;width:100%;margin-top:6px; }
 .saved-group { margin-top:26px; }
 .saved-group h3 { font-size:1rem; }

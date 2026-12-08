@@ -7,7 +7,7 @@ function viewFixture(){
  stored.set('adecolab.guestFavorites.v1',JSON.stringify(chosen.map(w=>w.id)));
  const storage={getItem:k=>stored.get(k)||null,setItem:(k,value)=>stored.set(k,value)},favorites=new FavoriteStore(storage,words.map(w=>w.id));
  function element(tag='div'){return {tag,children:[],events:{},dataset:{},value:'',hidden:false,textContent:'',className:'',classList:{toggle(){}},append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;},querySelectorAll(){const collect=node=>node.children.flatMap(child=>[...(child.dataset.favoriteRemove?[child]:[]),...collect(child)]);return collect(this);},addEventListener(k,fn){this.events[k]=fn;},setAttribute(k,val){this[k]=val;}};}
- const $=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);};$('favorites-sort').value='lesson';
+ const $=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);};$('favorites-sort').value='lesson';$('favorites-pos').value='all';
  const context=vm.createContext({$,words,favorites,favoritesAPI:require('../japanese/favorites.js'),lang:'en',favoriteMessage:'',favoritesActive:false,document:{createElement:element,querySelector:()=>element()},stopWordAudio(){},showListening(){},showGrammar(){},paintFolders(){},syncUser(){}});
  context.t=(key,values)=>i18n.t(context.lang,key,values);context.typeName=(type,lang)=>i18n.typeName(type,lang);context.scopeTitle=key=>key==='months'?context.t('specialMonths'):context.t('lesson',{n:key});
  const source=fs.readFileSync('japanese/app.js','utf8'),run=text=>vm.runInContext(text,context);
@@ -28,6 +28,19 @@ test('part-of-speech grouping uses noun, verb, adjective and other order and pre
  const source=[...words],ids=new Set(chosen.map(w=>w.id)),groups=favoriteGroups(words,ids,'pos');
  assert.deepEqual(groups.map(g=>g.key),['noun','verb','adjective','other']);assert.deepEqual(words,source);
  ids.delete(chosen[0].id);assert.equal(favoriteGroups(words,ids,'pos').flatMap(g=>g.words).length,3);
+});
+test('favorites can show just nouns or verbs with either grouping order',()=>{
+ const ids=new Set(words.map(w=>w.id));
+ for(const by of ['lesson','pos'])for(const pos of ['noun','verb','adjective','other']){
+  const filtered=favoriteGroups(words,ids,by,pos).flatMap(g=>g.words);assert.ok(filtered.length);assert.ok(filtered.every(w=>w.pos===pos));
+ }
+ assert.equal(favoriteGroups(words,ids,'lesson','all').flatMap(g=>g.words).length,500);
+});
+test('removing the last visible verb preserves noun favorites and the active filter',async()=>{
+ const f=viewFixture();f.run('paintSavedWords()');f.$('favorites-pos').value='verb';f.$('favorites-pos').events.change();
+ assert.equal(f.rows().length,1);assert.match(f.$('favorites-total').textContent,/1.*3/);
+ await f.rows()[0].children[2].events.click();assert.equal(f.rows().length,0);assert.equal(f.$('all-favorite-count').textContent,2);assert.equal(f.$('favorites-pos').value,'verb');assert.match(f.$('favorites-state').textContent,/No saved words match/);
+ f.$('favorites-pos').value='noun';f.$('favorites-pos').events.change();assert.equal(f.rows().length,2);
 });
 test('favorites collection opens directly, changes grouping and persists removal without changing the sort',async()=>{
  const f=viewFixture();f.$('favorites-tab').events.click();assert.equal(f.$('favorites-panel').hidden,false);assert.equal(f.rows().length,3);assert.equal(f.$('all-favorite-count').textContent,3);
