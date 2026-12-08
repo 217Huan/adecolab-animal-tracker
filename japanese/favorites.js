@@ -1,4 +1,10 @@
 (function(root){
+  function favoriteGroups(words,ids,by='lesson'){
+    const groups=new Map(),topics=[...new Set(words.filter(w=>w.specialGroup).map(w=>w.specialGroup))];
+    for(const word of words){if(!ids.has(word.id))continue;const key=by==='pos'?word.pos:word.specialGroup||String(word.lesson);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(word);}
+    const rank=key=>by==='pos'?['noun','verb','adjective','other'].indexOf(key):/^[1-8]$/.test(key)?Number(key):9+topics.indexOf(key);
+    return [...groups].sort(([a],[b])=>rank(a)-rank(b)).map(([key,words])=>({key,words}));
+  }
   class FavoriteStore{
     constructor(storage,validIds){this.storage=storage;this.valid=new Set(validIds);this.user=null;this.remote=null;this.ids=this.readGuest();this.loading=false;this.saving=false;this.loadFailed=false;this.generation=0;this.changed=()=>{};}
     readGuest(){try{const value=JSON.parse(this.storage.getItem('adecolab.guestFavorites.v1')||'[]');return new Set(Array.isArray(value)?value.filter(id=>this.valid.has(id)):[]);}catch{return new Set();}}
@@ -23,5 +29,5 @@
     async load(userId){const {data,error}=await client.from('vocabulary_favorites').select('word_id').eq('user_id',userId);if(error)throw error;return data.map(row=>row.word_id);},
     async write(userId,wordId,on){const query=on?client.from('vocabulary_favorites').insert({user_id:userId,word_id:wordId}):client.from('vocabulary_favorites').delete().eq('user_id',userId).eq('word_id',wordId);const {error}=await query;if(error&&!(on&&error.code==='23505'))throw error;}
   };}
-  const api={FavoriteStore,remoteStore};if(typeof module!=='undefined')module.exports=api;else root.JapaneseFavorites=api;
+  const api={FavoriteStore,remoteStore,favoriteGroups};if(typeof module!=='undefined')module.exports=api;else root.JapaneseFavorites=api;
 })(globalThis);

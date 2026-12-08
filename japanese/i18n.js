@@ -9,6 +9,12 @@
     account:['个人账号','Your account'],email:['邮箱','Email'],password:['密码（至少 8 位）','Password (at least 8 characters)'],login:['登录','Sign in'],signup:['注册','Create account'],logout:['退出登录','Sign out'],forgot:['忘记密码','Reset password'],updatePassword:['设置新密码','Set new password'],accountHelp:['注册后请查收确认邮件。登录后每个账号单独保存收藏；访客收藏不会自动并入账号。','After signing up, check your confirmation email. Each account has its own favorites; guest favorites are kept separate.'],notConfigured:['账号服务尚未启用。你仍可使用访客收藏和收藏练习。','Accounts are not enabled yet. Guest favorites and favorites practice are available.'],connecting:['正在连接账号服务…','Connecting to account service…'],authUnavailable:['账号服务连接失败。请检查网络后重试。','Could not connect to accounts. Check your connection and retry.'],authError:['操作未完成。请检查邮箱、密码、邮件确认状态和网络后重试。','Could not complete the request. Check your email, password, email confirmation and connection, then retry.'],confirmEmail:['注册请求已提交，请查收确认邮件后登录。','Sign-up request submitted. Check your email to confirm your account, then sign in.'],resetSent:['若该邮箱已注册，你将收到重置密码邮件。','If an account exists for that email, you will receive a password reset message.'],passwordUpdated:['密码已更新。','Password updated.'],working:['正在处理…','Working…'],recovery:['请在密码框中输入新密码，再点击「设置新密码」。','Enter a new password below, then select Set new password.']
   };
   pairs.teMode=['动词て形练习','Verb te-form'];
+  pairs.favoritesManageHelp=['查看全部收藏，按单元或词性分组。点击「取消收藏」即可移除，登录后的修改会同步到个人账号。','View all saved words, grouped by lesson or word type. Select Remove favorite to remove a word. Changes sync to your account when signed in.'];
+  pairs.favoritesSort=['收藏排列方式','Group favorites by'];
+  pairs.favoritesByLesson=['按照单元 / 专题','Lesson / topic'];
+  pairs.favoritesByPos=['按照词性','Word type'];
+  pairs.favoritesEmpty=['还没有收藏单词。在卡片或词汇列表中点击星标，即可在这里查看。','No saved words yet. Select the star on a flashcard or in the word list to add favorites here.'];
+  pairs.unfavorite=['取消收藏','Remove favorite'];
   pairs.specialFolders=['专题词汇','Special word groups'];
   pairs.specialMonths=['月份读法','Months'];
   pairs.specialDates=['日期读法','Calendar dates'];

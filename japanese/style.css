@@ -20,6 +20,28 @@
 @media(max-width:480px) { .meaning-choices { grid-template-columns:minmax(0,1fr); } .word-audio-controls { gap:10px; } }
 .workspace.listening-view > :not(#listening-panel) { display:none!important; }
 .workspace.grammar-view > :not(#grammar-panel) { display:none!important; }
+.workspace.favorites-view > :not(#favorites-panel) { display:none!important; }
+.favorites-panel, .saved-word > div { min-width:0; }
+.saved-tab { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px; }
+.favorites-sort { display:block;max-width:280px; }
+.favorites-sort select { display:block;width:100%;margin-top:6px; }
+.saved-group { margin-top:26px; }
+.saved-group h3 { font-size:1rem; }
+.saved-words { list-style:none;margin:0;padding:0; }
+.saved-word { display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) auto;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line); }
+.saved-word:last-child { border-bottom:0; }
+.saved-term strong { font-size:1.3rem;font-weight:600; }
+.saved-term span { display:block;font-size:.8rem;margin-top:5px; }
+.saved-word p { margin:0 0 5px; }
+.saved-word small { font-size:.75rem; }
+.saved-term, .saved-word p { overflow-wrap:anywhere; }
+.saved-word button { white-space:nowrap; }
+@media(max-width:600px) {
+  .saved-word { grid-template-columns:minmax(0,1fr) auto;gap:8px 12px; }
+  .saved-word > div:nth-child(2) { grid-column:1;grid-row:2; }
+  .saved-word > button { grid-column:2;grid-row:1 / span 2; }
+  .saved-tab { margin-bottom:12px; }
+}
 .grammar-panel { min-width:0; }
 .grammar-lessons { display:flex;flex-wrap:wrap;gap:8px;margin:20px 0; }
 .grammar-lessons button { font-size:.8rem;padding:9px 14px; }
