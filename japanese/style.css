@@ -21,6 +21,11 @@
 .workspace.listening-view > :not(#listening-panel) { display:none!important; }
 .workspace.grammar-view > :not(#grammar-panel) { display:none!important; }
 .workspace.favorites-view > :not(#favorites-panel) { display:none!important; }
+.workspace.vocabulary-view > :not(#vocabulary-panel) { display:none!important; }
+.vocabulary-panel { min-width:0; }
+.vocabulary-heading { margin-top:24px; }
+.vocabulary-heading h3 { margin:0; }
+#vocabulary-words button[aria-pressed="true"] { color:var(--accent);border-color:var(--accent); }
 .favorites-panel, .saved-word > div { min-width:0; }
 .saved-tab { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px; }
 .favorites-sort { display:block;max-width:280px; }
