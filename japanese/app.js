@@ -173,11 +173,18 @@
     $('vocabulary-title').textContent=scopeTitle(vocabularyLesson);$('vocabulary-total').textContent=t('wordCount',{n:list.length});
     $('vocabulary-message').textContent=favoriteMessage?t(favoriteMessage):favorites.loading?t('loading'):favorites.loadFailed?t('loadError'):favorites.saving?t('saving'):'';
     $('vocabulary-words').replaceChildren();
-    for(const word of list){
-      const row=document.createElement('li');row.className='saved-word';
+    for(const pos of ['noun','verb','adjective','other']){
+      const group=list.filter(word=>word.pos===pos);if(!group.length)continue;
+      const section=document.createElement('section');section.className='saved-group';section.dataset.pos=pos;
+      const heading=document.createElement('h4');heading.textContent=t(pos)+' · '+group.length;
+      const rows=document.createElement('ul');rows.className='saved-words';
+      for(const word of group){
+      const row=document.createElement('li');row.className='saved-word';row.dataset.wordId=word.id;
       const term=document.createElement('div'),kana=document.createElement('strong'),reading=document.createElement('span');term.className='saved-term';kana.textContent=word.kana;kana.lang='ja';reading.textContent=word.romaji;reading.lang='en';reading.className='muted';term.append(kana,reading);
       const detail=document.createElement('div'),meaning=document.createElement('p'),meta=document.createElement('small');meaning.textContent=word.english;meaning.lang='en';meta.className='muted';meta.textContent=scopeTitle(word.specialGroup||word.lesson)+' · '+typeName(word.type,lang);detail.append(meaning,meta);
-      const button=document.createElement('button');button.type='button';favoriteButton(button,word);button.textContent=t(favorites.ids.has(word.id)?'unfavorite':'save');button.addEventListener('click',()=>toggleFavorite(word.id));row.append(term,detail,button);$('vocabulary-words').append(row);
+      const button=document.createElement('button');button.type='button';favoriteButton(button,word);button.textContent=t(favorites.ids.has(word.id)?'unfavorite':'save');button.addEventListener('click',()=>toggleFavorite(word.id));row.append(term,detail,button);rows.append(row);
+      }
+      section.append(heading,rows);$('vocabulary-words').append(section);
     }
   }
   function showVocabulary(show){
