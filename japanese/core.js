@@ -11,6 +11,7 @@
   function combineGroups(words,groups){return words.filter(w=>groups.some(g=>matchesScope(w,g.lesson)&&(g.pos==='all'||w.pos===g.pos)&&(g.type==='all'||w.type===g.type)));}
   function normalize(text){return String(text).normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'');}
   function isCorrect(word,answer){const value=normalize(answer);return !!value&&word.answers.some(a=>normalize(a)===value);}
+  function isKatakanaWord(word){const kana=word.kana.normalize('NFKC');return /\p{Script=Katakana}/u.test(kana)&&!/[\p{Script=Hiragana}\p{Script=Han}]/u.test(kana);}
   function teForm(word){
     const v=word.kana;
     if(word.type==='不规则动词'){
@@ -55,6 +56,6 @@
       else this.navigate(1);
     }
   }
-  const api={shuffle,selectWords,combineGroups,normalize,isCorrect,teForm,matchesVerbPractice,answerPreview,listeningCorrect,meaningChoices,Session};
+  const api={shuffle,selectWords,combineGroups,normalize,isCorrect,isKatakanaWord,teForm,matchesVerbPractice,answerPreview,listeningCorrect,meaningChoices,Session};
   if(typeof module!=='undefined')module.exports=api;else root.JapaneseCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

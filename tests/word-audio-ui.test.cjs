@@ -27,3 +27,11 @@ test('reviewed flashcards show their grade, prevent double scoring and leave arr
  assert.equal(f.$('previous-card').disabled,false);assert.equal(f.$('next-card').disabled,false);
  f.run('session.navigate(1);renderNewWord()');assert.equal(f.$('known').disabled,false);assert.equal(f.$('unknown').disabled,false);assert.equal(f.$('card-review-state').hidden,true);
 });
+test('katakana spelling shows English alone, previews typing and reveals correction after checking',()=>{
+ const f=appFixture('katakana'),word=require('../japanese/vocabulary.js').words.find(w=>w.kana==='コーヒー');
+ f.context.session=new core.Session([word],()=>.5,false);f.run('renderNewWord()');
+ assert.equal(f.$('spelling-word').textContent,'coffee');assert.equal(f.$('spelling-meaning').textContent,'');assert.equal(f.$('prompt-label').textContent,'katakanaPrompt');
+ assert.equal(f.$('hide-word').hidden,true);assert.equal(f.$('card-stage').hidden,true);assert.equal(f.$('answer-preview').hidden,false);assert.equal(f.$('preview-text').textContent,'—');assert.equal(f.context.speechCount,0);
+ f.$('answer').value='コヒ';f.run('paintAnswerPreview()');assert.equal(f.$('preview-text').textContent,'コヒ');
+ f.run("checked=true;feedbackKey='incorrect';paintStudy()");assert.equal(f.$('preview-text').textContent,'コーヒー');assert.equal(f.$('answer-preview').dataset.state,'correction');
+});

@@ -154,13 +154,14 @@
   const verbMode=()=>['te','verbType'].includes($('mode').value);
   const topic=value=>specialGroups.find(group=>group.id===value);
   const scopeTitle=value=>topic(value)?t(topic(value).key):value==='all'?t('allLessons'):t('lesson',{n:value});
-  const selected=()=>($('use-groups').checked?JapaneseCore.combineGroups(words,customGroups):selectWords(words,lesson,verbMode()?'verb':$('pos').value,verbMode()?'all':$('subtype').value)).filter(w=>(!verbMode()||JapaneseCore.matchesVerbPractice(w,$('mode').value))&&(!$('only-favorites').checked||favorites.ids.has(w.id)));
+  const selected=()=>($('use-groups').checked?JapaneseCore.combineGroups(words,customGroups):selectWords(words,lesson,$('mode').value==='katakana'?'all':verbMode()?'verb':$('pos').value,verbMode()||$('mode').value==='katakana'?'all':$('subtype').value)).filter(w=>(!verbMode()||JapaneseCore.matchesVerbPractice(w,$('mode').value))&&($('mode').value!=='katakana'||JapaneseCore.isKatakanaWord(w))&&(!$('only-favorites').checked||favorites.ids.has(w.id)));
   const folderTitle=()=>$('use-groups').checked?t('customTitle'):topic(lesson)?scopeTitle(lesson):lesson==='all'?t('allLessons'):`${t('lesson',{n:lesson})} · ${lessons[Number(lesson)-1]}`;
   function favoriteButton(button,w,short=false){const saved=favorites.ids.has(w.id);button.textContent=short?(saved?'★':'☆'):t(saved?'saved':'save');button.setAttribute('aria-pressed',String(saved));button.setAttribute('aria-label',t(saved?'removeLabel':'saveLabel',{word:w.kana}));button.disabled=favorites.loading||favorites.saving||favorites.loadFailed;}
   async function toggleFavorite(id){favoriteMessage='';try{await favorites.toggle(id);}catch{favoriteMessage='saveError';}$('favorite-message').textContent=favoriteMessage?t(favoriteMessage):'';paintSavedWords();paintVocabulary();}
   function paintList(){
     const list=selected();$('count').textContent=t('wordCount',{n:list.length});
     $('topic-note').hidden=!topic(lesson)||$('use-groups').checked;$('topic-note').textContent=topic(lesson)?t(topic(lesson).note):'';
+    if($('mode').value==='katakana'){$('topic-note').hidden=false;$('topic-note').textContent=t('katakanaHelp');}
     $('favorite-count').textContent=favorites.ids.size;$('start').disabled=!list.length||(favorites.loading&&$('only-favorites').checked)||favorites.loadFailed;
     paintVocabulary();
     if(!session){$('welcome').hidden=!list.length;$('empty').hidden=!!list.length;}
@@ -199,7 +200,7 @@
     session=null;feedbackKey='';$('exercise').hidden=true;$('complete').hidden=true;
     $('direction-wrap').hidden=$('mode').value!=='cards';
     $('order').closest('label').hidden=selectedAudioMode();
-    for(const id of ['pos','subtype'])$(id).closest('label').hidden=verbMode();
+    for(const id of ['pos','subtype'])$(id).closest('label').hidden=verbMode()||$('mode').value==='katakana';
     paintGroups();paintList();paintStudy();
   }
   function paintGroups(){
@@ -242,6 +243,8 @@
     $('card-review-state').textContent=reviewed?t(session.currentResult?'reviewedKnown':'reviewedUnknown'):'';
     $('prompt-label').textContent=t(activePrompt==='japanese'?'look':'fromEnglish');$('hide-word').textContent=t(hiddenPrompt?'show':'hide');
     $('spelling-word').textContent=activePrompt==='japanese'?(hiddenPrompt?'••••••':w.kana):w.english;$('spelling-word').lang=activePrompt==='japanese'?'ja':'en';$('spelling-meaning').textContent=activePrompt==='japanese'?w.english:'';
+    if(activeMode==='katakana')$('prompt-label').textContent=t('katakanaPrompt');
+    $('answer').placeholder=t(activeMode==='katakana'?'katakanaPlaceholder':'placeholder');document.querySelector('.input-note').textContent=t(activeMode==='katakana'?'katakanaInputHelp':'inputHelp');
     $('feedback').textContent=feedbackKey?t(feedbackKey,{word:w.kana,reading:w.romaji,meaning:w.english}):'';
     if(['te','verbType'].includes(activeMode)){
       $('prompt-label').textContent=t(activeMode==='te'?'tePrompt':'typePrompt');$('spelling-word').textContent=w.kana;$('spelling-word').lang='ja';$('spelling-meaning').textContent=w.english;
@@ -257,7 +260,7 @@
     if(audioMode()&&!checked)$('favorite-word').setAttribute('aria-label',t(favorites.ids.has(w.id)?'saved':'save'));
   }
   function paintAnswerPreview(){
-    const writing=!!session&&!session.done&&['spelling','te','listenWrite'].includes(activeMode);
+    const writing=!!session&&!session.done&&['spelling','katakana','te','listenWrite'].includes(activeMode);
     $('answer-preview').hidden=!writing;document.querySelector('.spelling-prompt').classList.toggle('is-writing',writing);
     if(!writing)return;
     const w=session.current,expected=activeMode==='te'?JapaneseCore.teForm(w):w.kana;
@@ -318,7 +321,7 @@
   favorites.changed=()=>{paintList();paintStudy();paintAccount();paintSavedWords();};
   $('language').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';try{storage.setItem(languageKey,lang);}catch{}paintLanguage();});
   $('start').addEventListener('click',start);$('again').addEventListener('click',start);$('pos').addEventListener('change',()=>updateTypes());
-  $('mode').addEventListener('change',()=>{if(verbMode()){$('pos').value='verb';$('subtype').value='all';updateTypes();}else resetSelection();});
+  $('mode').addEventListener('change',()=>{if(verbMode()||$('mode').value==='katakana'){$('pos').value=verbMode()?'verb':'all';$('subtype').value='all';updateTypes();}else resetSelection();});
   ['subtype','direction','order','only-favorites'].forEach(id=>$(id).addEventListener('change',resetSelection));
   $('favorite-word').addEventListener('click',()=>{if(session&&!session.done)toggleFavorite(session.current.id);});
   $('flashcard').addEventListener('click',()=>{if(suppressClick){suppressClick=false;return;}if(session&&!session.done){flipped=!flipped;paintStudy();}});
