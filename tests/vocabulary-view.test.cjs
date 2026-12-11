@@ -1,9 +1,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),v=require('../japanese/vocabulary.js'),core=require('../japanese/core.js'),i18n=require('../japanese/i18n.js'),{FavoriteStore}=require('../japanese/favorites.js');
-test('all referenced page controls exist after replacing the compact word table',()=>{
+test('all referenced page controls exist with both vocabulary views',()=>{
  const source=fs.readFileSync('japanese/app.js','utf8'),html=fs.readFileSync('japanese.html','utf8');
  for(const [,id] of source.matchAll(/\$\('([^']+)'\)/g))assert.ok(html.includes('id="'+id+'"'),id);
- assert.ok(!html.includes('class="table-scroll"'));assert.match(html,/id="vocabulary-tab"/);
+ assert.ok(html.includes('class="table-scroll"'));assert.match(html,/id="vocabulary-tab"/);
 });
 function fixture(){
  const nodes=new Map(),classes=new Set(),words=[...v.words,...v.specialWords];

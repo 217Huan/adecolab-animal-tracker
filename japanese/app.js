@@ -160,6 +160,14 @@
   async function toggleFavorite(id){favoriteMessage='';try{await favorites.toggle(id);}catch{favoriteMessage='saveError';}$('favorite-message').textContent=favoriteMessage?t(favoriteMessage):'';paintSavedWords();paintVocabulary();}
   function paintList(){
     const list=selected();$('count').textContent=t('wordCount',{n:list.length});
+    $('list-count').textContent=`(${list.length})`;$('word-list').replaceChildren();
+    for(const word of list){
+      const row=document.createElement('tr');
+      for(const [index,value] of [word.specialGroup?scopeTitle(word.specialGroup):word.lesson,word.kana,word.romaji,word.english,typeName(word.type,lang)].entries()){
+        const cell=document.createElement('td');cell.textContent=value;if(index===1)cell.lang='ja';row.append(cell);
+      }
+      const cell=document.createElement('td'),button=document.createElement('button');button.type='button';favoriteButton(button,word,true);button.addEventListener('click',()=>toggleFavorite(word.id));cell.append(button);row.append(cell);$('word-list').append(row);
+    }
     $('topic-note').hidden=!topic(lesson)||$('use-groups').checked;$('topic-note').textContent=topic(lesson)?t(topic(lesson).note):'';
     if($('mode').value==='katakana'){$('topic-note').hidden=false;$('topic-note').textContent=t('katakanaHelp');}
     $('favorite-count').textContent=favorites.ids.size;$('start').disabled=!list.length||(favorites.loading&&$('only-favorites').checked)||favorites.loadFailed;

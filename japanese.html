@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="japanese/style.css">
   <script defer src="japanese/vocabulary.js?v=directions-10"></script><script defer src="japanese/core.js?v=katakana-entry-2"></script><script defer src="japanese/speech.js"></script><script defer src="japanese/word-audio.js?v=directions-10"></script>
   <script defer src="japanese/i18n.js?v=directions-10"></script><script defer src="japanese/favorites.js"></script>
-  <script defer src="japanese/config.js"></script><script defer src="japanese/listening-extra.js"></script><script defer src="japanese/listening-more.js"></script><script defer src="japanese/grammar.js"></script><script defer src="japanese/app.js?v=katakana-entry-2"></script>
+  <script defer src="japanese/config.js"></script><script defer src="japanese/listening-extra.js"></script><script defer src="japanese/listening-more.js"></script><script defer src="japanese/grammar.js"></script><script defer src="japanese/app.js?v=restore-word-summary"></script>
 </head>
 <body>
   <header><a class="brand" href="index.html">AdecoLab <span>/ 日本語</span></a><div class="header-actions"><a href="index.html" data-text="tracker">Animal tracker & heatmap ↗</a><button id="study-theme" type="button"></button><button id="language" type="button">中文</button></div></header>
@@ -54,6 +54,7 @@
           <div id="complete" class="welcome" hidden><span lang="ja">よくできました！</span><h3 data-text="completeTitle"></h3><p id="complete-text"></p><button id="again" class="primary" data-text="again"></button></div>
           <p id="empty" class="welcome" hidden data-text="empty"></p>
         </section>
+        <details id="selected-word-summary" class="panel" open><summary><span data-text="list"></span> <span id="list-count"></span></summary><div class="table-scroll"><table><thead><tr><th data-text="favoritesByLesson"></th><th data-text="japanese"></th><th data-text="reading"></th><th>English</th><th data-text="pos"></th><th data-text="favorites"></th></tr></thead><tbody id="word-list"></tbody></table></div></details>
       </div>
     </div>
     <footer data-text="scope"></footer>
