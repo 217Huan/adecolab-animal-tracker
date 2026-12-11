@@ -546,7 +546,7 @@
   const dates=['ついたち','ふつか','みっか','よっか','いつか','むいか','なのか','ようか','ここのか','とおか','じゅういちにち','じゅうににち','じゅうさんにち','じゅうよっか','じゅうごにち','じゅうろくにち','じゅうしちにち','じゅうはちにち','じゅうくにち','はつか','にじゅういちにち','にじゅうににち','にじゅうさんにち','にじゅうよっか','にじゅうごにち','にじゅうろくにち','にじゅうしちにち','にじゅうはちにち','にじゅうくにち','さんじゅうにち','さんじゅういちにち'];
   dates.forEach((reading,index)=>{const n=index+1,suffix=n>=11&&n<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');special('dates',n,reading,`${n}${suffix} (day of the month)`,`${n}日`,n<=10||[14,17,19,20,24,27,29].includes(n));});
   [['げつようび','Monday','月曜日'],['かようび','Tuesday','火曜日'],['すいようび','Wednesday','水曜日'],['もくようび','Thursday','木曜日'],['きんようび','Friday','金曜日'],['どようび','Saturday','土曜日'],['にちようび','Sunday','日曜日']].forEach(([reading,english,written],index)=>special('weekdays',index+1,reading,english,written));
-  [['うえ','up; above','上'],['した','down; below','下'],['ひだり','left','左'],['みぎ','right','右'],['ひがし','east','東'],['みなみ','south','南'],['にし','west','西'],['きた','north','北']].forEach(([reading,english,written],index)=>special('directions',index+1,reading,english,written));
+  [['うえ','up; above','上'],['した','down; below','下'],['ひだり','left','左'],['みぎ','right','右'],['ひがし','east','東'],['みなみ','south','南'],['にし','west','西'],['きた','north','北'],['まえ','in front of; front','前'],['うしろ','behind; back','後ろ']].forEach(([reading,english,written],index)=>special('directions',index+1,reading,english,written));
   const data={words,specialWords,specialGroups,kanaToRomaji,lessons:['New Friends','Shopping','Making a Date','The First Date','A Trip to Okinawa',"A Day in Robert’s Life",'Family Picture','Barbecue']};
   if(typeof module!=='undefined')module.exports=data;else root.JapaneseVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -21,6 +21,10 @@ as well as the original 442 words. Seven weekday clips are reused, resulting in
 500 word-ID mappings and 483 unique MP3s. Supplementary readings use the same
 voice, attribution, speed controls and no-fee playback as the original entries.
 
+The front/back addition extends the direction topic to 10 entries, with 502
+word-ID mappings and 485 unique MP3s. The new まえ and うしろ clips use the
+same VOICEVOX voice and are packaged in audio-data/pack-62.json.
+
 Generation uses the official CPU runtime and Open JTalk dictionary, with two CPU
 threads. Source text comes from the existing Lessons 1–8 vocabulary bank. Written
 forms provide dictionary context when their reading matches the listed kana;

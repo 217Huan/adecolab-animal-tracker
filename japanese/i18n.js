@@ -29,12 +29,12 @@
   pairs.specialMonths=['月份读法','Months'];
   pairs.specialDates=['日期读法','Calendar dates'];
   pairs.specialWeekdays=['星期读法','Weekdays'];
-  pairs.specialDirections=['上下左右 · 东南西北','Position & compass directions'];
+  pairs.specialDirections=['上下左右前后 · 东南西北','Position & compass directions'];
   pairs.specialReading=['重点读法','Reading to remember'];
   pairs.monthsNote=['月份专题：1–12月。特别留意4、7、9月的读法；这里练习的是月份名称，不是持续几个月。','Months 1–12. Pay special attention to months 4, 7 and 9. These are calendar month names, not durations.'];
   pairs.datesNote=['日期专题：1–31日。重点记忆1–10、14、20、24日，并留意7、9相关的读法。这里表示几号，不是持续几天。','Calendar dates 1–31. Focus on days 1–10, 14, 20 and 24, and readings involving 7 and 9. These mean dates of the month, not durations in days.'];
   pairs.weekdaysNote=['星期专题：周一至周日，可按列表顺序学习，也可打乱抽测。','Monday through Sunday. Study in list order or shuffle for a quiz.'];
-  pairs.directionsNote=['方位专题：上、下、左、右，以及东、南、西、北。这里练习位置和方向的名词读法。','Up, down, left, right, east, south, west and north. Practice the noun readings for positions and directions.'];
+  pairs.directionsNote=['方位专题：上、下、左、右、前、后，以及东、南、西、北。这里练习位置和方向的名词读法。','Up, down, left, right, in front of, behind, east, south, west and north. Practice the noun readings for positions and directions.'];
   pairs.listenWrite=['听音写日语','Listen & write Japanese'];
   pairs.listenMeaning=['听音选英文释义','Listen & choose English'];
   pairs.listenWritePrompt=['听发音，写出日语词汇','Listen and write the Japanese word'];

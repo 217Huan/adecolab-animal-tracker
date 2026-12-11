@@ -1,9 +1,9 @@
 # Supplementary word groups
 
 The original 442 vocabulary-table entries from GENKI Lessons 1–8 are unchanged.
-Four supplementary groups add 58 entries: 12 month names, 31 calendar dates,
-7 weekdays (Monday–Sunday), and 8 position/compass nouns (up, down, left, right,
-east, south, west, north). These are separate from the All lessons filter and can
+Four supplementary groups add 60 entries: 12 month names, 31 calendar dates,
+7 weekdays (Monday–Sunday), and 10 position/compass nouns (up, down, left, right,
+east, south, west, north, in front of, behind). These are separate from the All lessons filter and can
 be combined with lesson selections through the existing custom-set builder.
 
 Main readings use kana; romaji follows the existing vocabulary converter.
@@ -29,7 +29,7 @@ same free generation process and terms as WORD_AUDIO_SOURCES.md. Identical
 weekday recordings are reused from the original audio collection.
 
 Supplementary IDs use reserved ranges 8-1001–8-1012 (months), 8-1101–8-1131
-(dates), 8-1201–8-1207 (weekdays), and 8-1301–8-1308 (directions). These IDs
+(dates), 8-1201–8-1207 (weekdays), and 8-1301–8-1310 (directions). These IDs
 are storage keys, not lesson assignments. They preserve compatibility with the
 existing favorites database; actual topic membership is stored in specialGroup,
 and lesson is null. Existing word IDs, account rows and security rules are not

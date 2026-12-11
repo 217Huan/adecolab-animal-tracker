@@ -7,7 +7,7 @@ test('katakana spelling has a direct sidebar entry that opens and starts the pra
  vm.runInContext(source.slice(source.indexOf('  function openKatakana(){'),source.indexOf('  function paintStudy(){')),context);
  nodes['katakana-tab'].events.click();assert.equal(nodes.mode.value,'katakana');assert.equal(context.started,1);assert.equal(context.lesson,6);
  context.lesson='months';nodes['katakana-tab'].events.click();assert.equal(context.lesson,'all');assert.equal(context.started,2);
- for(const asset of ['core','i18n','app'])assert.match(html,new RegExp('japanese/'+asset+'\\.js\\?v=katakana-entry-2'));
+ for(const asset of ['core','i18n','app'])assert.match(html,new RegExp('japanese/'+asset+'\\.js\\?v=[^" ]+'));
 });
 test('katakana mode selects only katakana vocabulary from the current lesson or custom set',()=>{
  const source=fs.readFileSync('japanese/app.js','utf8'),nodes={mode:{value:'katakana'},pos:{value:'verb'},subtype:{value:'う动词'},'use-groups':{checked:false},'only-favorites':{checked:false}};

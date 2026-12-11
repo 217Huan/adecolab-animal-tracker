@@ -34,7 +34,7 @@ test('favorites can show just nouns or verbs with either grouping order',()=>{
  for(const by of ['lesson','pos'])for(const pos of ['noun','verb','adjective','other']){
   const filtered=favoriteGroups(words,ids,by,pos).flatMap(g=>g.words);assert.ok(filtered.length);assert.ok(filtered.every(w=>w.pos===pos));
  }
- assert.equal(favoriteGroups(words,ids,'lesson','all').flatMap(g=>g.words).length,500);
+ assert.equal(favoriteGroups(words,ids,'lesson','all').flatMap(g=>g.words).length,502);
 });
 test('removing the last visible verb preserves noun favorites and the active filter',async()=>{
  const f=viewFixture();f.run('paintSavedWords()');f.$('favorites-pos').value='verb';f.$('favorites-pos').events.change();
