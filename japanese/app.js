@@ -219,6 +219,13 @@
     button.addEventListener('click',()=>{showVocabulary(false);showFavorites(false);showGrammar(false);showListening(false);lesson=value;if(topic(value)){$('pos').value='all';$('subtype').value='all';if(verbMode())$('mode').value='cards';}paintFolders();updateTypes();});$(topic(value)?'special-folders':'folders').append(button);
   });
   function paintFolders(){for(const {value,button,title,sub} of folderButtons){title.textContent=scopeTitle(value);sub.textContent=topic(value)?t('wordCount',{n:selectWords(words,value).length}):value==='all'?t('total',{n:JapaneseVocabulary.words.length}):lessons[value-1];button.classList.toggle('active',!listeningActive&&!grammarActive&&!favoritesActive&&!vocabularyActive&&lesson===value);button.setAttribute('aria-pressed',String(!listeningActive&&!grammarActive&&!favoritesActive&&!vocabularyActive&&lesson===value));}}
+  function openKatakana(){
+    showVocabulary(false);showFavorites(false);showGrammar(false);showListening(false);
+    if(!selectWords(words,lesson).some(JapaneseCore.isKatakanaWord))lesson='all';
+    $('mode').value='katakana';$('pos').value='all';$('subtype').value='all';$('use-groups').checked=false;$('only-favorites').checked=false;
+    updateTypes();start();
+  }
+  $('katakana-tab').addEventListener('click',openKatakana);
   function paintStudy(){
     paintWordAudio();
     $('deck-title').textContent=folderTitle();$('settings-note').textContent=t(session?'running':'choose');

@@ -12,7 +12,7 @@ test('deployment packages only website runtime assets and resolves local links',
   assert.equal(fs.readFileSync(path.join(root,'dist/_redirects'),'utf8').trim(),'/ /index.html 200');
   for(const html of ['index.html','japanese.html']){
     const text=fs.readFileSync(path.join(root,'dist',html),'utf8');
-    for(const [,link] of text.matchAll(/(?:src|href)="([^"]+)"/g))if(!link.startsWith('http')&&!link.startsWith('#'))assert.ok(fs.existsSync(path.join(root,'dist',link)),link);
+    for(const [,link] of text.matchAll(/(?:src|href)="([^"]+)"/g))if(!link.startsWith('http')&&!link.startsWith('#'))assert.ok(fs.existsSync(path.join(root,'dist',link.split(/[?#]/)[0])),link);
   }
   const browserConfig=fs.readFileSync(path.join(root,'dist/japanese/config.js'),'utf8');assert.ok(browserConfig.includes('sb_publishable_'));assert.ok(!browserConfig.includes('sb_secret_'));
 });

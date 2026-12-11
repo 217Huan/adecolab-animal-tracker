@@ -1,5 +1,14 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const core=require('../japanese/core.js'),v=require('../japanese/vocabulary.js');
+test('katakana spelling has a direct sidebar entry that opens and starts the practice',()=>{
+ const html=fs.readFileSync('japanese.html','utf8'),source=fs.readFileSync('japanese/app.js','utf8');assert.match(html,/id="katakana-tab"/);
+ const nodes={},context=vm.createContext({$:id=>nodes[id]??=( {value:'',events:{},addEventListener(key,fn){this.events[key]=fn;}}),lesson:6,words:v.words,selectWords:core.selectWords,JapaneseCore:core,showVocabulary(){},showFavorites(){},showGrammar(){},showListening(){},updateTypes(){},started:0});
+ vm.runInContext('function start(){started++;}',context);
+ vm.runInContext(source.slice(source.indexOf('  function openKatakana(){'),source.indexOf('  function paintStudy(){')),context);
+ nodes['katakana-tab'].events.click();assert.equal(nodes.mode.value,'katakana');assert.equal(context.started,1);assert.equal(context.lesson,6);
+ context.lesson='months';nodes['katakana-tab'].events.click();assert.equal(context.lesson,'all');assert.equal(context.started,2);
+ for(const asset of ['core','i18n','app'])assert.match(html,new RegExp('japanese/'+asset+'\\.js\\?v=katakana-entry-2'));
+});
 test('katakana mode selects only katakana vocabulary from the current lesson or custom set',()=>{
  const source=fs.readFileSync('japanese/app.js','utf8'),nodes={mode:{value:'katakana'},pos:{value:'verb'},subtype:{value:'う动词'},'use-groups':{checked:false},'only-favorites':{checked:false}};
  const context=vm.createContext({$:id=>nodes[id],JapaneseCore:core,selectWords:core.selectWords,words:[...v.words,...v.specialWords],specialGroups:v.specialGroups,lesson:'all',customGroups:[],favorites:{ids:new Set()}});
