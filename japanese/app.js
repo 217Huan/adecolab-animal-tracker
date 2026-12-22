@@ -176,7 +176,7 @@
     if(session&&!session.done)favoriteButton($('favorite-word'),session.current);
   }
   function paintVocabulary(){
-    $('vocabulary-scope').replaceChildren(...['all',1,2,3,4,5,6,7,8,...specialGroups.map(group=>group.id)].map(value=>new Option(scopeTitle(value),String(value))));
+    $('vocabulary-scope').replaceChildren(...['all',...lessons.map((_,i)=>i+1),...specialGroups.map(group=>group.id)].map(value=>new Option(scopeTitle(value),String(value))));
     $('vocabulary-scope').value=String(vocabularyLesson);
     const list=selectWords(words,vocabularyLesson);
     $('vocabulary-title').textContent=scopeTitle(vocabularyLesson);$('vocabulary-total').textContent=t('wordCount',{n:list.length});
@@ -221,7 +221,7 @@
     $('subtype').replaceChildren(new Option(t('allCategories'),'all'),...types.map(type=>new Option(typeName(type,lang),type)));
     if(types.includes(current))$('subtype').value=current;if(reset)resetSelection();
   }
-  ['all',1,2,3,4,5,6,7,8,...specialGroups.map(group=>group.id)].forEach(value=>{
+  ['all',...lessons.map((_,i)=>i+1),...specialGroups.map(group=>group.id)].forEach(value=>{
     const button=document.createElement('button');button.type='button';button.dataset.lesson=value;
     const title=document.createElement('span'),sub=document.createElement('small');button.append(title,sub);folderButtons.push({value,button,title,sub});
     button.addEventListener('click',()=>{showVocabulary(false);showFavorites(false);showGrammar(false);showListening(false);lesson=value;if(topic(value)){$('pos').value='all';$('subtype').value='all';if(verbMode())$('mode').value='cards';}paintFolders();updateTypes();});$(topic(value)?'special-folders':'folders').append(button);

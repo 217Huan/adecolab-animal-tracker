@@ -2,9 +2,9 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const vocabulary=require('../japanese/vocabulary.js'),{selectWords,combineGroups,isCorrect,Session}=require('../japanese/core.js');
 test('four supplementary topics cover all months, calendar dates, weekdays and ten directions',()=>{
  const {specialWords,specialGroups}=vocabulary;assert.equal(specialGroups.length,4);assert.equal(specialWords.length,60);
- const all=[...vocabulary.words,...specialWords];assert.equal(new Set(all.map(w=>w.id)).size,502);
+ const all=[...vocabulary.words,...specialWords];assert.equal(new Set(all.map(w=>w.id)).size,728);
  for(const [id,n] of [['months',12],['dates',31],['weekdays',7],['directions',10]])assert.equal(selectWords(all,id).length,n);
- assert.equal(selectWords(all,'all').length,442);assert.ok(selectWords(all,4).every(w=>w.lesson===4&&!w.specialGroup));
+ assert.equal(selectWords(all,'all').length,668);assert.ok(selectWords(all,4).every(w=>w.lesson===4&&!w.specialGroup));
  for(const w of specialWords)assert.ok(w.romaji&&w.answers.length&&/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(w.kana));
  // Reserved IDs remain compatible with the deployed favorites-table constraint.
  for(const w of specialWords)assert.match(w.id,/^[1-8]-[1-9][0-9]*$/);

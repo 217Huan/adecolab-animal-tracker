@@ -7,7 +7,7 @@ test('every vocabulary display is kana and every pronunciation is romaji',()=>{
     assert.ok(w.romaji&&/^[a-z' /~-]+$/.test(w.romaji),`${w.id}: ${w.romaji}`);
     assert.equal(w.romaji,kanaToRomaji(w.kana));
   }
-  assert.equal(words.length,442);
+  assert.equal(words.length,668);
   assert.equal(words.find(w=>w.reading==='かわいい').romaji,'kawaii');
   assert.equal(words.find(w=>w.reading==='しんせつ').kana,'しんせつ');
   assert.equal(words.find(w=>w.reading==='べんり').romaji,'benri');

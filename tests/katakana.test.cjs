@@ -14,7 +14,7 @@ test('katakana mode selects only katakana vocabulary from the current lesson or 
  const context=vm.createContext({$:id=>nodes[id],JapaneseCore:core,selectWords:core.selectWords,words:[...v.words,...v.specialWords],specialGroups:v.specialGroups,lesson:'all',customGroups:[],favorites:{ids:new Set()}});
  vm.runInContext(source.slice(source.indexOf('  const verbMode='),source.indexOf('  const folderTitle=')),context);
  const selected=()=>vm.runInContext('selected()',context);
- assert.equal(selected().length,53);assert.ok(selected().every(w=>core.isKatakanaWord(w)));
+ assert.equal(selected().length,76);assert.ok(selected().every(w=>core.isKatakanaWord(w)));
  context.lesson=6;assert.equal(selected().length,4);
  nodes['only-favorites'].checked=true;context.favorites.ids.add('6-7');assert.deepEqual(Array.from(selected(),w=>w.kana),['パソコン']);
  nodes['only-favorites'].checked=false;nodes['use-groups'].checked=true;context.customGroups=[{lesson:3,pos:'noun',type:'all'},{lesson:8,pos:'noun',type:'all'}];assert.ok(selected().length>4);assert.ok(selected().every(w=>[3,8].includes(w.lesson)&&core.isKatakanaWord(w)));

@@ -4,9 +4,9 @@ const {words}=require('../japanese/vocabulary.js');
 const {Session,selectWords,isCorrect}=require('../japanese/core.js');
 test('all eight lessons have unique IDs and complete vocabulary fields',()=>{
   assert.equal(new Set(words.map(w=>w.id)).size,words.length);
-  assert.deepEqual([...new Set(words.map(w=>w.lesson))],[1,2,3,4,5,6,7,8]);
+  assert.deepEqual([...new Set(words.map(w=>w.lesson))],[1,2,3,4,5,6,7,8,9,10,11,12]);
   for(const w of words)assert.ok(w.english&&w.reading&&w.written&&w.answers.length);
-  for(let lesson=1;lesson<=8;lesson++)assert.ok(words.filter(w=>w.lesson===lesson).length>=45);
+  for(let lesson=1;lesson<=12;lesson++)assert.ok(words.filter(w=>w.lesson===lesson).length>=45);
 });
 test('lesson and cross-lesson part-of-speech filters',()=>{
   const verbs=selectWords(words,'all','verb','all');

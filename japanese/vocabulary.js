@@ -7,7 +7,7 @@
   function group(lesson,pos,type,rows){
     for(const row of rows.trim().split('\n')){
       const [reading,english,written=reading]=row.split('|');
-      words.push({id:`${lesson}-${words.filter(w=>w.lesson===lesson).length+1}`,lesson,pos,type,reading,english,written});
+      words.push({id:lesson>8?`8-${2000+(lesson-9)*100+words.filter(w=>w.lesson===lesson).length+1}`:`${lesson}-${words.filter(w=>w.lesson===lesson).length+1}`,lesson,pos,type,reading,english,written});
     }
   }
   group(1,'noun','名词',`
@@ -496,8 +496,262 @@
 〜について|about; concerning
 〜ど|degrees (temperature)|〜度
 どう|how`);
+  group(9,'noun','名词',`
+たんご|word; vocabulary
+さくぶん|essay; composition
+しけん|exam
+てがみ|letter
+メール|email
+ギター|guitar
+ピアノ|piano
+コンサート|concert
+チケット|ticket
+かぶき|kabuki; traditional Japanese theater
+スキー|skiing
+おべんとう|boxed lunch
+ピザ|pizza
+びょうき|illness; sickness
+くすり|medicine
+いいこ|good child
+いろ|color
+こんど|near future
+せんげつ|last month
+きょねん|last year`);
+  group(9,'adjective','い形容词',`
+あおい|blue
+あかい|red
+くろい|black
+しろい|white
+さびしい|lonely
+わかい|young`);
+  group(9,'adjective','な形容词',`
+いじわる|mean-spirited`);
+  group(9,'verb','う动词',`
+おどる|to dance
+おわる|to end (something ends)
+くすりをのむ|to take medicine
+にんきがある|to be popular
+はじまる|to begin (something begins)
+ひく|to play a string instrument or piano
+もらう|to receive; to get from someone`);
+  group(9,'verb','る动词',`
+おぼえる|to memorize
+でる|to appear; to attend; to exit`);
+  group(9,'verb','不规则动词',`
+うんどうする|to exercise
+さんぽする|to take a walk`);
+  group(9,'other','副词 / 表达',`
+そう|(I think) so
+〜から|from
+〜まで|to; until (a place or time)
+ぜひ|by all means
+ところで|by the way
+みんな|all; everyone
+もう|already`);
+  group(9,'other','后缀 / 计数',`
+ひとつ|one (small item)
+ふたつ|two (small items)
+みっつ|three (small items)
+よっつ|four (small items)
+いつつ|five (small items)
+むっつ|six (small items)
+ななつ|seven (small items)
+やっつ|eight (small items)
+ここのつ|nine (small items)
+とお|ten (small items)`);
+  group(10,'noun','名词',`
+きせつ|season
+はる|spring
+あき|fall; autumn
+ぎゅうにゅう|milk
+ケーキ|cake
+すし|sushi
+てんぷら|tempura
+りんご|apple
+りょうり|cuisine
+サッカー|soccer
+やきゅう|baseball
+いしゃ|doctor
+おかねもち|rich person
+ゆうめいじん|celebrity
+かお|face
+としうえ|someone older
+えき|station
+しんかんせん|Shinkansen; bullet train
+ちかてつ|subway
+ふね|ship; boat
+ひこうき|airplane
+よやく|reservation
+ツアー|tour
+どうぶつえん|zoo
+じかん|time
+せかい|world
+びよういん|beauty parlor
+てぶくろ|gloves
+せいかつ|life; living
+ことし|this year`);
+  group(10,'adjective','い形容词',`
+あたたかい|warm
+すずしい|cool (weather)
+つめたい|cold (things or people)
+おそい|slow; late
+ねむい|sleepy`);
+  group(10,'adjective','な形容词',`
+かんたん|easy; simple`);
+  group(10,'verb','う动词',`
+かかる|to take (time or money)
+とまる|to stay at a hotel
+なる|to become`);
+  group(10,'verb','る动词',`
+きめる|to decide`);
+  group(10,'verb','不规则动词',`
+ごろごろする|to relax at home; to stay home doing nothing
+りょこうする|to travel
+れんしゅうする|to practice`);
+  group(10,'other','副词 / 表达',`
+いちばん|best; most
+どっち／どちら|which
+はやく|early; fast (doing something)
+あるいて|on foot
+〜で|by (transportation); with (a tool)
+どうやって|how; by what means
+どのぐらい|how much; how long
+〜しゅうかん|for ... weeks
+〜かげつ|for ... months
+〜ねん|... years
+このごろ|these days
+〜ご|in ... time; after
+〜か〜|or`);
+  group(11,'noun','名词',`
+がいこく|foreign country
+オーストラリア|Australia
+かわ|river
+おんせん|hot spring; spa
+つり|fishing
+みずうみ|lake
+やま|mountain
+キャンプ|camp
+ドライブ|drive
+じんじゃ|shrine
+びじゅつかん|art museum
+しゃちょう|company president
+かしゅ|singer
+ルームメイト|roommate
+ホストファミリー|host family
+しょうらい|future
+ゆめ|dream
+おまつり|festival
+おしょうがつ|New Year's
+おかし|snacks; sweets
+ビール|beer
+おもちゃ|toy
+こんがっき|this semester
+らいがっき|next semester
+じゅぎょう|class
+こちら|this person (polite)`);
+  group(11,'verb','う动词',`
+うそをつく|to tell a lie
+おなかがすく|to become hungry
+かう|to own a pet
+サボる|to cut classes
+とる|to take a class; to get a grade
+ならう|to learn
+のぼる|to climb
+はしる|to run`);
+  group(11,'verb','る动词',`
+つかれる|to get tired
+やめる|to quit`);
+  group(11,'verb','不规则动词',`
+けんかする|to have a fight; to quarrel
+しょうかいする|to introduce
+ダイエットする|to go on a diet
+ちこくする|to be late for an appointment
+りゅうがくする|to study abroad`);
+  group(11,'other','副词 / 表达',`
+しゅっしん|coming from (a place)
+ひさしぶり|it has been a long time
+まあまあ|okay; so-so
+もっと|more
+あと|after an event
+そして|and then
+〜だけ|just; only
+〜てん|... points`);
+  group(11,'noun','名词',`
+さっか|writer
+ジャーナリスト|journalist
+けいさつかん|police officer
+しょうぼうし|firefighter
+きょうし|schoolteacher
+けんきゅうしゃ|researcher
+うちゅうひこうし|astronaut
+スポーツせんしゅ|athlete
+だいとうりょう|president of a country
+はいゆう|actor; actress
+かんごし|nurse
+シェフ|chef
+まんがか|cartoonist`);
+  group(12,'noun','名词',`
+おなか|stomach
+あし|leg; foot
+のど|throat
+は|tooth
+インフルエンザ|influenza
+かぜ|cold (illness)
+せき|cough
+ふつかよい|hangover
+ホームシック|homesickness
+アレルギー|allergy
+ジュース|juice
+たまご|egg
+ふく|clothes
+もの|thing; concrete object
+プレゼント|present; gift
+きっぷ|train ticket
+〜だい|charge; fee
+ようじ|business to take care of
+おてあらい|restroom
+しあい|match; game
+せいじ|politics
+せいせき|grade on a test
+かのじょ|she; girlfriend
+かれ|he; boyfriend
+かれし|boyfriend
+いみ|meaning`);
+  group(12,'adjective','い形容词',`
+せまい|narrow; not spacious
+ひろい|wide; spacious
+わるい|bad
+いたい|hurt; painful
+あまい|sweet
+おおい|there are many`);
+  group(12,'adjective','な形容词',`
+すてき|nice`);
+  group(12,'verb','う动词',`
+あるく|to walk
+かぜをひく|to catch a cold
+ねつがある|to have a fever
+のどがかわく|to become thirsty
+はらう|to pay
+なくす|to lose
+きょうみがある|to be interested in`);
+  group(12,'verb','る动词',`
+せきがでる|to cough
+わかれる|to break up; to separate`);
+  group(12,'verb','不规则动词',`
+きんちょうする|to get nervous
+しんぱいする|to worry`);
+  group(12,'other','副词 / 表达',`
+おだいじに|Get well soon
+げんきがない|not looking well
+できるだけ|as much as possible
+たぶん|probably; maybe
+もうすぐ|very soon
+はじめて|for the first time
+にさんにち|for two to three days
+それに|moreover
+おなじ|same`);
   // Explicit variants only: do not remove arbitrary kana or punctuation from answers.
-  const variants={ 'なん／なに':['なん','なに'], 'Ｔシャツ':['ティーシャツ'], 'Ｌサイズ':['エルサイズ'],
+  const variants={ 'どっち／どちら':['どっち','どちら'], 'なん／なに':['なん','なに'], 'Ｔシャツ':['ティーシャツ'], 'Ｌサイズ':['エルサイズ'],
     'おねがいします':['をおねがいします'], 'ください':['をください'],
     'かける':['めがねをかける','眼鏡をかける'], 'ふる':['あめがふる','雨が降る','ゆきがふる','雪が降る'],
     'ざんねん':['ざんねんですね','残念ですね'] };
@@ -547,6 +801,6 @@
   dates.forEach((reading,index)=>{const n=index+1,suffix=n>=11&&n<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');special('dates',n,reading,`${n}${suffix} (day of the month)`,`${n}日`,n<=10||[14,17,19,20,24,27,29].includes(n));});
   [['げつようび','Monday','月曜日'],['かようび','Tuesday','火曜日'],['すいようび','Wednesday','水曜日'],['もくようび','Thursday','木曜日'],['きんようび','Friday','金曜日'],['どようび','Saturday','土曜日'],['にちようび','Sunday','日曜日']].forEach(([reading,english,written],index)=>special('weekdays',index+1,reading,english,written));
   [['うえ','up; above','上'],['した','down; below','下'],['ひだり','left','左'],['みぎ','right','右'],['ひがし','east','東'],['みなみ','south','南'],['にし','west','西'],['きた','north','北'],['まえ','in front of; front','前'],['うしろ','behind; back','後ろ']].forEach(([reading,english,written],index)=>special('directions',index+1,reading,english,written));
-  const data={words,specialWords,specialGroups,kanaToRomaji,lessons:['New Friends','Shopping','Making a Date','The First Date','A Trip to Okinawa',"A Day in Robert’s Life",'Family Picture','Barbecue']};
+  const data={words,specialWords,specialGroups,kanaToRomaji,lessons:['New Friends','Shopping','Making a Date','The First Date','A Trip to Okinawa',"A Day in Robert’s Life",'Family Picture','Barbecue','Kabuki','Winter Vacation Plans','After the Vacation','Feeling Ill']};
   if(typeof module!=='undefined')module.exports=data;else root.JapaneseVocabulary=data;
 })(typeof globalThis!=='undefined'?globalThis:this);
